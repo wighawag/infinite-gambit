@@ -33,7 +33,7 @@ describe('every host the selector can load', () => {
 
 	const hosts = [
 		...read('src/lib/chess/render/index.ts').matchAll(
-			/import\('\$lib\/(.*?\.svelte)'\)/g,
+			/import\('#lib\/(.*?\.svelte)'\)/g,
 		),
 	].map((m) => `src/lib/${m[1]}`);
 
