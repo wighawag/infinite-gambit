@@ -2,18 +2,18 @@
 	The game: infinite chess.
 
 	Buy a stake, pick an open spawn point in secret, and the army stands on the
-	board once the cycle is over. Everything is decided in `$lib/chess`; this
+	board once the cycle is over. Everything is decided in `#lib/chess`; this
 	page only mounts the board, the HUD and the acquisition dialog.
 -->
 <script lang="ts">
 	import {browser} from '$app/environment';
-	import {getAppContext} from '$lib';
-	import DefaultHead from '$lib/metadata/DefaultHead.svelte';
-	import GameHud from '$lib/chess/ui/GameHud.svelte';
-	import AcquireModal from '$lib/game/acquire/AcquireModal.svelte';
-	import {loadCanvasComponent} from '$lib/chess/render';
-	import {STAKE} from '$lib/chess/stake';
-	import {gridTileCells} from '$lib/game/render/grid';
+	import {getAppContext} from '#lib';
+	import DefaultHead from '#lib/metadata/DefaultHead.svelte';
+	import GameHud from '#lib/chess/ui/GameHud.svelte';
+	import AcquireModal from '#lib/game/acquire/AcquireModal.svelte';
+	import {loadCanvasComponent} from '#lib/chess/render/index.js';
+	import {STAKE} from '#lib/chess/stake.js';
+	import {gridTileCells} from '#lib/game/render/grid.js';
 
 	const context = getAppContext();
 	const {render, game} = context;
@@ -39,14 +39,14 @@
 	 * prerendering resolves dependencies differently and succeeds. It shows up
 	 * only in `pnpm web:dev`.
 	 *
-	 * WHICH canvas is not decided here: `$lib/chess/render` names it, next to
+	 * WHICH canvas is not decided here: `#lib/chess/render/index.js` names it, next to
 	 * the renderer that has to match it. Both hosts take the same props, so this
 	 * page is identical whichever is chosen.
 	 */
 	const canvasModule = browser ? loadCanvasComponent() : undefined;
 
 	// The camera follows the played army while the board is shown, and lets go
-	// when the player looks elsewhere: `$lib/chess/camera-follow`.
+	// when the player looks elsewhere: `#lib/chess/camera-follow.js`.
 	$effect(() => render.follow.start());
 </script>
 
@@ -81,7 +81,7 @@
 <div class="relative h-full w-full overflow-hidden">
 	<!-- A canvas host needs a real canvas, so it only mounts in the browser; the
 	     page still prerenders (see ADR-0002). Which host that is belongs to
-	     `$lib/chess/render`, and differs by branch, so this page does not
+	     `#lib/chess/render/index.js`, and differs by branch, so this page does not
 	     name one. -->
 	{#if canvasModule}
 		{#await canvasModule then { default: GameCanvas }}
@@ -111,7 +111,7 @@
 		<!-- A surface over the board rather than part of it, and inside the `{#if}`
 	     because it means nothing without a canvas under it. The rail is shared;
 	     the sentence describing what is bought is this game's, and it lives with
-	     the rest of the stake's vocabulary in `$lib/chess/stake` so that a
+	     the rest of the stake's vocabulary in `#lib/chess/stake.js` so that a
 	     branch which stakes something else does not have to edit this route. -->
 		<AcquireModal
 			acquisition={game.acquisition}

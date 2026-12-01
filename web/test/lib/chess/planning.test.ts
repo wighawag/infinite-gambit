@@ -7,8 +7,8 @@ import {
 	piecesAround,
 	refusalOf,
 	MOVE_REACH,
-} from '$lib/chess/planning';
-import {PIECE_KIND, type BoardState, type Piece} from '$lib/chess/board';
+} from '#lib/chess/planning.js';
+import {PIECE_KIND, type BoardState, type Piece} from '#lib/chess/board.js';
 import {
 	bondFor,
 	deploymentAt,
@@ -16,16 +16,16 @@ import {
 	pieceMovesOf,
 	refusingIllegalMoves,
 	type Move,
-} from '$lib/chess/commit-reveal';
-import {positionOf as positionOfSquare, squareAt} from '$lib/chess/squares';
-import {holdPlanUntilBoardReleases} from '$lib/chess/display-plan';
-import {mergeBoardView, type LocalPlan} from '$lib/chess/view';
-import {describeMoving} from '$lib/chess/ui/hud';
-import {ARMY_STATUS} from '$lib/chess/armies';
-import type {SubmissionState, SubmissionStore} from '$lib/game/core/submission';
-import type {GameIdentity} from '$lib/game/identity';
-import type {OnchainStateValue} from '$lib/game/core/seams';
-import {noOutcomes} from '$lib/chess/outcomes';
+} from '#lib/chess/commit-reveal.js';
+import {positionOf as positionOfSquare, squareAt} from '#lib/chess/squares.js';
+import {holdPlanUntilBoardReleases} from '#lib/chess/display-plan.js';
+import {mergeBoardView, type LocalPlan} from '#lib/chess/view.js';
+import {describeMoving} from '#lib/chess/ui/hud.js';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
+import type {SubmissionState, SubmissionStore} from '#lib/game/core/submission.js';
+import type {GameIdentity} from '#lib/game/identity.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
+import {noOutcomes} from '#lib/chess/outcomes.js';
 
 /**
  * PLANNING A MOVE: selecting a piece, asking the contract's rule where it may

@@ -35,7 +35,7 @@ import {test, expect, describe, chooseTheWorld} from '../fixtures/test';
  *
  * IT NOW ALSO SAYS WHOSE CHROME IS ABOVE THE BOARD, and that is a browser
  * question too. This surface declares a chrome of its own (`routes/offline/+page.ts`
- * and `$lib/offline-chrome`), so the app's account, its connection state and its
+ * and `#lib/offline-chrome.js`), so the app's account, its connection state and its
  * credits must be ABSENT here - a world generated the wallet, so showing that
  * address where the app shows the player's own says "your account changed" to
  * anyone who played online first. `check` sees a declaration and cannot see what
@@ -178,7 +178,7 @@ describe('Playing offline', () => {
 		await expect(canvas).toBeVisible({timeout: 30_000});
 
 		// ONLY ARMIES ARE MEMBERS, and a fresh world deploys every seat's before
-		// the board shows (`$lib/offline-boot`): the person lands on a board with
+		// the board shows (`#lib/offline-boot.js`): the person lands on a board with
 		// their army on it, and is not offered the deploy controls.
 		await expect(page.getByTestId('army-status')).toHaveText('On the board.', {
 			timeout: 60_000,

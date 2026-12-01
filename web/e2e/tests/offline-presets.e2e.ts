@@ -8,7 +8,7 @@ import {
 } from '../fixtures/test';
 
 /**
- * THE OFFLINE DEMO PRESETS (`$lib/offline-presets`), in a browser: each preset
+ * THE OFFLINE DEMO PRESETS (`#lib/offline-presets.js`), in a browser: each preset
  * opens from its URL one move away from the rule it shows, and the scripted
  * decisive move, played by each person at the device through their own
  * submission, does what the hint says once the cycle closes. The browser is
@@ -700,7 +700,7 @@ describe('Offline demo presets', () => {
 		await page.context().setOffline(false);
 		await page.getByTestId('preset-leave').click();
 		// LEAVING IS AN ARRIVAL at a browser that holds a world, which is asked
-		// whether to continue it (`$lib/game/lobby/arrival`).
+		// whether to continue it (`#lib/game/lobby/arrival.js`).
 		await continueTheSavedGame(page);
 		await expect(page.locator('canvas')).toBeVisible({timeout: 180_000});
 		await expect(page.getByTestId('preset-hint')).toHaveCount(0);

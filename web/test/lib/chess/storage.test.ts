@@ -1,11 +1,11 @@
 import {describe, it, expect, vi} from 'vitest';
 import {get} from 'svelte/store';
-import {createAccountData} from '$lib/account/AccountData';
-import {SUBMISSION_FIELDS} from '$lib/game/core/commit-reveal/storage';
-import type {PersistedSubmission} from '$lib/game/core/submission';
-import {createSubmissionStorage, MOVE_STORAGE} from '$lib/chess/storage';
-import type {Move} from '$lib/chess/commit-reveal';
-import {squareAt} from '$lib/chess/squares';
+import {createAccountData} from '#lib/account/AccountData.js';
+import {SUBMISSION_FIELDS} from '#lib/game/core/commit-reveal/storage.js';
+import type {PersistedSubmission} from '#lib/game/core/submission.js';
+import {createSubmissionStorage, MOVE_STORAGE} from '#lib/chess/storage.js';
+import type {Move} from '#lib/chess/commit-reveal.js';
+import {squareAt} from '#lib/chess/squares.js';
 import {
 	ALICE,
 	SCOPE,

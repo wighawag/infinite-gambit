@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {parseEther, parseGwei} from 'viem';
-import {chainValueLabel} from '$lib/chess/ui/chain-value';
-import {describeExitPayout, describeTableClaim} from '$lib/chess/ui/hud';
+import {chainValueLabel} from '#lib/chess/ui/chain-value.js';
+import {describeExitPayout, describeTableClaim} from '#lib/chess/ui/hud.js';
 
 /** The sale as `contracts/rocketh/config.ts` deploys it: 10 TOK for 10 gwei. */
 const sale = {price: parseEther('0.00000001'), amount: parseEther('10')};

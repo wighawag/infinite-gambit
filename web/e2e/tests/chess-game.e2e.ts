@@ -32,7 +32,7 @@ import {
  * army whose deployment was never revealed is not played again, so the
  * template's notice and its "Acknowledge" (keyed by the army played) give way
  * to the HUD's account of the last deployment once the player stakes again
- * (`lastDeployment`, `$lib/chess/ui/hud.ts`); and a lost submission is
+ * (`lastDeployment`, `#lib/chess/ui/hud.js`); and a lost submission is
  * recovered here for a MOVE, because a lost DEPLOYMENT cannot be re-entered
  * (`work/notes/observations/a-lost-deployment-cannot-be-recovered.md`). The template's fourth case, a turn bigger than
  * one transaction, has no chess form: the contract refuses a chained turn
@@ -181,7 +181,7 @@ describe('Commit-reveal submission', () => {
  * Missing a reveal, and being told about it.
  *
  * A DEPLOYMENT whose reveal is missed is lost: its stake is burned when the
- * commitment is settled (`$lib/chess/missed-reveal.ts`), and the army is never
+ * commitment is settled (`#lib/chess/missed-reveal.js`), and the army is never
  * played (`ARMY_STATUS.Unrevealed`). So the player is back at deployment, and
  * the app has to say why, and what it cost, rather than leave them to wonder
  * where their stake went. The reveal is missed the way it is in real life: the

@@ -1,14 +1,14 @@
 import {describe, it, expect} from 'vitest';
 import {writable} from 'svelte/store';
-import {createMissedReveal} from '$lib/chess/missed-reveal';
+import {createMissedReveal} from '#lib/chess/missed-reveal.js';
 import {
 	bondFor,
 	buildMoveCommitment,
 	deploymentAt,
 	type Move,
-} from '$lib/chess/commit-reveal';
-import {squareAt} from '$lib/chess/squares';
-import type {ChessConfig} from '$lib/chess/config';
+} from '#lib/chess/commit-reveal.js';
+import {squareAt} from '#lib/chess/squares.js';
+import type {ChessConfig} from '#lib/chess/config.js';
 
 /**
  * WHAT A MISSED REVEAL IS SHOWN TO COST must be what the contract charges

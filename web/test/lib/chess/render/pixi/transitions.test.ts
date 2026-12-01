@@ -1,13 +1,13 @@
 import {describe, expect, it} from 'vitest';
-import {PIECE_KIND, type PieceKind} from '$lib/chess/board';
-import {squareAt} from '$lib/chess/squares';
+import {PIECE_KIND, type PieceKind} from '#lib/chess/board.js';
+import {squareAt} from '#lib/chess/squares.js';
 import type {
 	BoardView,
 	KingView,
 	OutcomeView,
 	PieceView,
-} from '$lib/chess/view';
-import {kingBadge} from '$lib/chess/render/eth-diamond';
+} from '#lib/chess/view.js';
+import {kingBadge} from '#lib/chess/render/eth-diamond.js';
 import {
 	BURN_MS,
 	createTransitionTracker,
@@ -16,7 +16,7 @@ import {
 	stakeFlights,
 	transitionBetween,
 	type BoardFrame,
-} from '$lib/chess/render/pixi/transitions';
+} from '#lib/chess/render/pixi/transitions.js';
 
 /**
  * WHAT THE WOODEN BOARD ANIMATES. Every judgement is a comparison of two

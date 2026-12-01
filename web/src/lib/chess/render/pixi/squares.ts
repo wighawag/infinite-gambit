@@ -6,10 +6,10 @@
  * (it spans x - 0.5 to x + 0.5), and (x + y) even is a light square, as the
  * canvas renderer draws it today (`../board.ts`). Pixi content is in PIXELS at
  * `cellSize` per square, as in the template's pixi host
- * (`$lib/game/render/pixi/world.ts`).
+ * (`#lib/game/render/pixi/world.js`).
  *
  * NO RULE LIVES HERE. In particular, WHICH squares are exits is
- * `$lib/chess/exits.ts`'s to say (it mirrors `UsingGameBoard._isExit`); this
+ * `#lib/chess/exits.js`'s to say (it mirrors `UsingGameBoard._isExit`); this
  * module only says how to draw an exit once the caller has named its squares.
  */
 

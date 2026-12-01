@@ -8,10 +8,10 @@
 -->
 <script lang="ts">
 	import type {Container} from 'pixi.js';
-	import PixiCanvas from '$lib/game/render/pixi/PixiCanvas.svelte';
-	import type {CameraControl} from '$lib/game/render/camera';
-	import type {CanvasEventEmitter} from '$lib/game/render/events';
-	import type {GameRenderer} from '$lib/game/core/seams';
+	import PixiCanvas from '#lib/game/render/pixi/PixiCanvas.svelte';
+	import type {CameraControl} from '#lib/game/render/camera.js';
+	import type {CanvasEventEmitter} from '#lib/game/render/events.js';
+	import type {GameRenderer} from '#lib/game/core/seams.js';
 
 	interface Props {
 		cameraControl: CameraControl;

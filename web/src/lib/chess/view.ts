@@ -11,7 +11,7 @@
  * numbered by its place in the move so up to three stay apart: the pieces
  * stay where the chain has them until the cycle is over.
  */
-import type {ViewMerge} from '$lib/view';
+import type {ViewMerge} from '#lib/view/index.js';
 import {PIECE_KIND, type BoardState, type Piece} from './board';
 import {positionOf, type Position} from './squares';
 import {describeSpawnPoints, type SpawnPointView} from './spawn-points';

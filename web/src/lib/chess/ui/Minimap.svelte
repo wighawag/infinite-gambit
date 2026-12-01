@@ -2,12 +2,12 @@
 	The minimap: the spawn spiral, every army on the board and what the camera
 	sees, with a click sending the camera there, and the way back to the army.
 
-	Logic-less (see AGENTS.md): the map is `$lib/chess/minimap`'s model, drawn in
+	Logic-less (see AGENTS.md): the map is `#lib/chess/minimap.js`'s model, drawn in
 	its own coordinates (squares) as the view box, so nothing is projected here.
 	The one conversion is the click's, from the pointer to a fraction of the map.
 -->
 <script lang="ts">
-	import Button from '$lib/shadcn/ui/button/button.svelte';
+	import Button from '#lib/shadcn/ui/button/button.svelte';
 	import type {MinimapStore} from '../minimap';
 	import type {CameraFollowStore} from '../camera-follow';
 

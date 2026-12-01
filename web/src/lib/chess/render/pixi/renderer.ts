@@ -1,7 +1,7 @@
 /**
  * The chess board on the pixi host, drawn as the Devcon wooden set.
  *
- * STATEFUL rendering (`$lib/game/render/stateful`): pieces are keyed entities
+ * STATEFUL rendering (`#lib/game/render/stateful.js`): pieces are keyed entities
  * the reconciler adds, updates and removes as the view state changes. The board
  * and the exits are not entities: they follow the camera from `tick`. The
  * highlights and the stake labels are redrawn when the view state changes.
@@ -15,10 +15,10 @@
  * `work/tasks/`.
  */
 import {Container, Sprite, Text, Texture} from 'pixi.js';
-import type {Frame, GameRenderer} from '$lib/game/core/seams';
-import {createStatefulRenderer} from '$lib/game/render/stateful';
-import {visibleCells} from '$lib/game/render/view-transform';
-import type {ViewStateStore} from '$lib/view';
+import type {Frame, GameRenderer} from '#lib/game/core/seams.js';
+import {createStatefulRenderer} from '#lib/game/render/stateful.js';
+import {visibleCells} from '#lib/game/render/view-transform.js';
+import type {ViewStateStore} from '#lib/view/index.js';
 import {exitsIn} from '../../exits';
 import type {BoardView} from '../../view';
 import {WoodBoard} from './board';

@@ -1,4 +1,4 @@
-import type {Frame, GameRenderer} from '$lib/game/core/seams';
+import type {Frame, GameRenderer} from '#lib/game/core/seams.js';
 
 /**
  * A renderer whose code is loaded on demand, so a build that never selects it

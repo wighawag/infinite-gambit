@@ -1,7 +1,7 @@
 /**
  * The board, drawn from scratch every frame.
  *
- * IMMEDIATE rendering (`$lib/game/render/immediate`): no scene graph, nothing
+ * IMMEDIATE rendering (`#lib/game/render/immediate.js`): no scene graph, nothing
  * remembered between frames. It draws what the view state says and decides
  * nothing: no rule of the game is here, only colours and glyphs.
  *
@@ -10,10 +10,10 @@
  * font sized in game units (a fraction of a pixel before the transform) is
  * rounded by browsers into nothing.
  */
-import type {Frame, GameRenderer} from '$lib/game/core/seams';
-import {createImmediateRenderer} from '$lib/game/render/immediate';
-import {visibleCells} from '$lib/game/render/view-transform';
-import type {ViewStateStore} from '$lib/view';
+import type {Frame, GameRenderer} from '#lib/game/core/seams.js';
+import {createImmediateRenderer} from '#lib/game/render/immediate.js';
+import {visibleCells} from '#lib/game/render/view-transform.js';
+import type {ViewStateStore} from '#lib/view/index.js';
 import type {BoardView, PieceView} from '../view';
 import {
 	glyphOf,

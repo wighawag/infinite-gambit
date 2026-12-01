@@ -1,9 +1,9 @@
 import {describe, expect, it} from 'vitest';
-import {PIECE_KIND, type PieceKind} from '$lib/chess/board';
-import {exitsIn} from '$lib/chess/exits';
-import {squareAt} from '$lib/chess/squares';
-import type {BoardView, PieceView} from '$lib/chess/view';
-import {armyColour, glyphOf, YOUR_COLOUR} from '$lib/chess/render/style';
+import {PIECE_KIND, type PieceKind} from '#lib/chess/board.js';
+import {exitsIn} from '#lib/chess/exits.js';
+import {squareAt} from '#lib/chess/squares.js';
+import type {BoardView, PieceView} from '#lib/chess/view.js';
+import {armyColour, glyphOf, YOUR_COLOUR} from '#lib/chess/render/style.js';
 import {
 	attackedThatMatter,
 	cssColourToHex,
@@ -15,7 +15,7 @@ import {
 	overlayModel,
 	pieceLooks,
 	silhouetteOf,
-} from '$lib/chess/render/pixi/view-model';
+} from '#lib/chess/render/pixi/view-model.js';
 
 /**
  * THE WOODEN BOARD'S MAPPING FROM THE VIEW STATE TO THE SCREEN, which is all
@@ -160,7 +160,7 @@ describe('exits', () => {
 		]);
 	});
 
-	// Whatever the rule in `$lib/chess/exits.ts` is (one square, or the 2 x 2
+	// Whatever the rule in `#lib/chess/exits.js` is (one square, or the 2 x 2
 	// block of ADR 0015), the exits drawn cover exactly the exit squares.
 	it('cover exactly the squares exits.ts lists, whatever its rule', () => {
 		for (const spacing of [6, 9, 16]) {

@@ -20,9 +20,9 @@ import {
 	createMissedReveal as createBaseMissedReveal,
 	type MissedRevealDeps,
 	type MissedRevealStore,
-} from '$lib/game/core/commit-reveal/missed-reveal';
-import type {PersistedSubmission} from '$lib/game/core/submission';
-import {onchainIdentity, type GameIdentity} from '$lib/game/identity';
+} from '#lib/game/core/commit-reveal/missed-reveal.js';
+import type {PersistedSubmission} from '#lib/game/core/submission.js';
+import {onchainIdentity, type GameIdentity} from '#lib/game/identity.js';
 import type {ChessConfig} from './config';
 import {gameContract, MOVE_ENCODING, type Move} from './commit-reveal';
 
@@ -31,7 +31,7 @@ export {
 	type MissedRevealDeps,
 	type MissedRevealState,
 	type MissedRevealStore,
-} from '$lib/game/core/commit-reveal/missed-reveal';
+} from '#lib/game/core/commit-reveal/missed-reveal.js';
 
 /**
  * What settling a missed reveal WITH its chunks forfeits, before the base

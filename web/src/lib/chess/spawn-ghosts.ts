@@ -18,7 +18,7 @@
  * one a click would pick lights up before the click.
  */
 import {derived, readable, writable, type Readable} from 'svelte/store';
-import type {OnchainStateValue} from '$lib/game/core/seams';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
 import {pieceOf, type BoardState, type Piece} from './board';
 import type {LocalPlan} from './view';
 

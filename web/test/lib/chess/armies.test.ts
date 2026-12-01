@@ -8,7 +8,7 @@ import {
 	lastDeploymentOutcome,
 	pendingRefund,
 	type ArmyStatus,
-} from '$lib/chess/armies';
+} from '#lib/chess/armies.js';
 
 /**
  * WHICH ARMY THIS CLIENT PLAYS. The identity is a SELECTION over what the

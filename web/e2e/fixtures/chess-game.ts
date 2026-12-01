@@ -50,7 +50,7 @@ export async function submissionStep(page: Page): Promise<SubmissionStep> {
 		const reserve = read(game.reserve);
 		const actions = 'actions' in submission ? submission.actions : [];
 		// A deployment is ONE action whose from and to are the spawn point
-		// (\`deploymentAt\`, \`$lib/chess/commit-reveal\`).
+		// (\`deploymentAt\`, \`#lib/chess/commit-reveal\`).
 		const spawnPoint =
 			actions.length === 1 && actions[0].from === actions[0].to
 				? actions[0].to.toString()
@@ -275,7 +275,7 @@ export async function planDeployment(
  * Press the button that commits the plan now (Deploy, Commit or Pass), once it
  * is live. A Pass exists only where the cycle waits for everyone (a table, the
  * offline world): the online world runs on its clock, so a turn there is a
- * move (`$lib/chess/ui/hud.ts`, `canPass`).
+ * move (`#lib/chess/ui/hud.js`, `canPass`).
  */
 export async function pressCommit(
 	page: Page,
@@ -343,7 +343,7 @@ async function clickSquare(page: Page, square: string): Promise<void> {
  * THROUGH THE PLANNING STORE, NOT THE CANVAS: a square's place on the canvas
  * depends on the camera and the viewport, and `planning.click(square)` is what
  * the canvas's click handler calls with the square it hit
- * (`$lib/chess/context.ts`). The legal destinations are the contract's own
+ * (`#lib/chess/context.js`). The legal destinations are the contract's own
  * rule, run in the sandbox, exactly as for a click.
  */
 export async function planPieceMove(page: Page): Promise<PieceMove> {

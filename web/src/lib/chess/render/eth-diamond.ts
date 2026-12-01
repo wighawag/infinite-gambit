@@ -7,7 +7,7 @@
  * The shape is the wooden board's inlay (`pieces.json`'s `inlay`, through
  * `./pixi/piece-art`): four triangles, the logo's upper pyramid and its lower
  * chevron, light on the left and dark on the right like the logo itself.
- * WHERE exits are is not decided here: `$lib/chess/exits` says, and this only
+ * WHERE exits are is not decided here: `#lib/chess/exits.js` says, and this only
  * groups its squares into blocks (`./pixi/view-model`'s `exitBlocks`).
  */
 import {exitsIn} from '../exits';

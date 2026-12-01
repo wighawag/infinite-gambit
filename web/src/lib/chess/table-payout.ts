@@ -10,7 +10,7 @@
  */
 import {derived, get, writable, type Readable} from 'svelte/store';
 import type {PublicClient} from 'viem';
-import type {CommitRevealContract} from '$lib/game/core/commit-reveal/contract';
+import type {CommitRevealContract} from '#lib/game/core/commit-reveal/contract.js';
 import {ARMY_STATUS, type ArmyView} from './armies';
 
 /** `IGameTable.getTableOutcome`, as viem hands it back. */

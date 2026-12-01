@@ -1,8 +1,8 @@
 import {describe, it, expect} from 'vitest';
 import {decodeFunctionResult, encodeFunctionData, type Abi} from 'viem';
-import deployments from '$lib/deployments';
-import {chessLobby} from '$lib/chess/table';
-import type {TypedDeployments} from '$lib/deployments-store';
+import deployments from '#lib/deployments';
+import {chessLobby} from '#lib/chess/table.js';
+import type {TypedDeployments} from '#lib/deployments-store.js';
 
 /**
  * THE CLIENT DECODES THE WHOLE-MOVE ROUTE. The Simulation route judges a whole
@@ -10,7 +10,7 @@ import type {TypedDeployments} from '$lib/deployments-store';
  * destinations alongside the others (`legalMovesAlongside`), and the client
  * reaches both through the ABI it already runs `legalMoves` with: the Game's,
  * in the world and at a table (whose route is the lobby implementation's,
- * `$lib/chess/table`). The planner (`$lib/chess/planning`) calls both.
+ * `#lib/chess/table.js`). The planner (`#lib/chess/planning.js`) calls both.
  */
 
 const records = deployments as unknown as TypedDeployments;

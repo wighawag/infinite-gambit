@@ -1,12 +1,12 @@
 import {describe, expect, it, vi} from 'vitest';
 import {render} from 'vitest-browser-svelte';
 import {writable} from 'svelte/store';
-import type {ViewStateStore, ViewStateValue} from '$lib/game/core/seams';
-import {createCamera} from '$lib/game/render/camera';
-import {createCanvasEventEmitter} from '$lib/game/render/events';
-import {createChessBoardRenderer} from '$lib/chess/render/board';
-import type {BoardView, PieceView} from '$lib/chess/view';
-import {squareAt} from '$lib/chess/squares';
+import type {ViewStateStore, ViewStateValue} from '#lib/game/core/seams.js';
+import {createCamera} from '#lib/game/render/camera.js';
+import {createCanvasEventEmitter} from '#lib/game/render/events.js';
+import {createChessBoardRenderer} from '#lib/chess/render/board.js';
+import type {BoardView, PieceView} from '#lib/chess/view.js';
+import {squareAt} from '#lib/chess/squares.js';
 import Harness from './Canvas2DHarness.svelte';
 
 /**
@@ -49,7 +49,7 @@ function piece(
 	return [position, {position, army, kind, position2d: {x, y}}];
 }
 
-/** `#8d8579`: a stone's tile (`$lib/chess/render/style.ts`). */
+/** `#8d8579`: a stone's tile (`#lib/chess/render/style.js`). */
 const STONE = {r: 0x8d, g: 0x85, b: 0x79};
 
 function board(pieces: [bigint, PieceView][]): BoardView {

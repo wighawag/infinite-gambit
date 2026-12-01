@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {rendererChoice} from '$lib/chess/render/choice';
+import {rendererChoice} from '#lib/chess/render/choice.js';
 
 describe('PUBLIC_RENDERER', () => {
 	it('defaults to the canvas board when unset or empty', () => {

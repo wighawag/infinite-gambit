@@ -1,8 +1,8 @@
 import {describe, it, expect} from 'vitest';
-import {ARMY_STATUS} from '$lib/chess/armies';
-import {describeSpawnPoints, nearestLabel} from '$lib/chess/spawn-points';
-import {spawnPointNear} from '$lib/chess/planning';
-import {squareAt} from '$lib/chess/squares';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
+import {describeSpawnPoints, nearestLabel} from '#lib/chess/spawn-points.js';
+import {spawnPointNear} from '#lib/chess/planning.js';
+import {squareAt} from '#lib/chess/squares.js';
 
 /**
  * The open spawn points as a player choosing one sees them (user story 3).

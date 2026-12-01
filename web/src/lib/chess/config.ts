@@ -6,23 +6,23 @@
  * the stake, the spawn grid or the phase durations in `contracts/deploy` cannot
  * leave the UI describing a different game from the one on chain.
  */
-import type {TypedDeployments} from '$lib/core/connection/types';
+import type {TypedDeployments} from '#lib/core/connection/types.js';
 import {
 	resolveCommitRevealConfig,
 	signerStipend,
 	type CommitRevealConfig,
 	type CommitRevealLinkedData,
-} from '$lib/game/core/commit-reveal/config';
+} from '#lib/game/core/commit-reveal/config.js';
 import {
 	optionalBigInt,
 	readBigInt,
 	readNumber,
 	type DeclaredValues,
-} from '$lib/game/core/linked-data';
+} from '#lib/game/core/linked-data.js';
 
 /**
  * The base's config (the cycle, the chunk, the expected turn, the gas, the
- * token: `$lib/game/core/commit-reveal/config`) and this game's own.
+ * token: `#lib/game/core/commit-reveal/config.js`) and this game's own.
  */
 export type ChessConfig = CommitRevealConfig & {
 	/**

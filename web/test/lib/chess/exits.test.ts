@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
-import {exitsIn, isExitSquare} from '$lib/chess/exits';
-import {ARMY_STATUS, unpaidExit} from '$lib/chess/armies';
-import {describeExitPayout} from '$lib/chess/ui/hud';
+import {exitsIn, isExitSquare} from '#lib/chess/exits.js';
+import {ARMY_STATUS, unpaidExit} from '#lib/chess/armies.js';
+import {describeExitPayout} from '#lib/chess/ui/hud.js';
 
 describe('exit squares', () => {
 	it('are the 2 by 2 block at the centre of every spawn-grid cell, negative coordinates too', () => {

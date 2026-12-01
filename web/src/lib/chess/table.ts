@@ -1,6 +1,6 @@
 /**
  * THIS GAME'S TABLES: where its factory is, and what a table's
- * deployment record is (`$lib/game/lobby/table`'s `TableLobby`).
+ * deployment record is (`#lib/game/lobby/table.js`'s `TableLobby`).
  *
  * A table is the world's record with the game at the table's address: the ABI
  * of the lobby implementation it is a clone of (the world's routes plus
@@ -16,8 +16,8 @@
  * up to three, the default and the worlds' rule, or one (`./piece-moves.ts`,
  * one bit of the table's `gameOptions`, `docs/adr/0016`).
  */
-import type {TypedDeployments} from '$lib/deployments-store';
-import type {TableLobby, TableOptions} from '$lib/game/lobby/table';
+import type {TypedDeployments} from '#lib/deployments-store.js';
+import type {TableLobby, TableOptions} from '#lib/game/lobby/table.js';
 import {gameOptionsFor, maxPieceMovesOf} from './piece-moves';
 
 /** The field the lobby asks for: 1 for one piece-move a cycle, 0 for up to three. */

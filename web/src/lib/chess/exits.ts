@@ -14,8 +14,8 @@
  * offsets 4 and 5, two squares diagonally off each army's corner.
  */
 import {get, writable, type Readable} from 'svelte/store';
-import type {CoreServices} from '$lib/context/core';
-import type {CommitRevealContract} from '$lib/game/core/commit-reveal/contract';
+import type {CoreServices} from '#lib/context/core.js';
+import type {CommitRevealContract} from '#lib/game/core/commit-reveal/contract.js';
 
 /** `v` modulo `spacing`, never negative. */
 const mod = (v: number, spacing: number) => ((v % spacing) + spacing) % spacing;

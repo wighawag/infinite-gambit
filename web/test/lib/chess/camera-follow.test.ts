@@ -1,9 +1,9 @@
 import {describe, it, expect} from 'vitest';
 import {get, writable} from 'svelte/store';
-import {createCamera} from '$lib/game/render/camera';
-import {createCameraFollow, followTargetOf} from '$lib/chess/camera-follow';
-import {ARMY_STATUS} from '$lib/chess/armies';
-import {squareAt, type Position} from '$lib/chess/squares';
+import {createCamera} from '#lib/game/render/camera.js';
+import {createCameraFollow, followTargetOf} from '#lib/chess/camera-follow.js';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
+import {squareAt, type Position} from '#lib/chess/squares.js';
 
 /**
  * The camera follows the player's army by default (user story 44): it centres

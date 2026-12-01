@@ -4,7 +4,7 @@
  * here. Ported from `spikes/pixi-wood-board/src/exits.ts`.
  *
  * WHERE exits are is NOT decided here. The caller passes each exit's top-left
- * square and span (`view-model.ts`'s `exitBlocks`, over `$lib/chess/exits.ts`,
+ * square and span (`view-model.ts`'s `exitBlocks`, over `#lib/chess/exits.js`,
  * which mirrors `UsingGameBoard._isExit`). The spike computed exit squares
  * itself, with a 2 x 2 block at offsets half - 1 and half; ADR 0015 puts it at
  * half and half + 1, so that formula is deliberately not ported.

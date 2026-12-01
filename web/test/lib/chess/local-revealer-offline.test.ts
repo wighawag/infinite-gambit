@@ -1,24 +1,24 @@
 import {describe, it, expect, afterEach} from 'vitest';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 import {
 	OFFLINE_DEPLOYMENT,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '$lib/offline';
-import {createLocalRevealer} from '$lib/game/core/local-revealer';
-import {localRevealerKey} from '$lib/game/lobby/seats';
-import {buildRevealTransactions} from '$lib/game/core/commit-reveal/adapter';
+} from '#lib/offline.js';
+import {createLocalRevealer} from '#lib/game/core/local-revealer.js';
+import {localRevealerKey} from '#lib/game/lobby/seats.js';
+import {buildRevealTransactions} from '#lib/game/core/commit-reveal/adapter.js';
 import {
 	MOVE_ENCODING,
 	bondFor,
 	buildMoveCommitment,
 	deploymentAt,
 	type Move,
-} from '$lib/chess/commit-reveal';
-import {squareAt} from '$lib/chess/squares';
-import {resolveChessConfig} from '$lib/chess/config';
-import {ARMY_STATUS} from '$lib/chess/armies';
+} from '#lib/chess/commit-reveal.js';
+import {squareAt} from '#lib/chess/squares.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
 
 /**
  * THE LOCAL REVEALER REVEALS THIS GAME'S TURNS (story 14), on this game's own

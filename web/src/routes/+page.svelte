@@ -1,9 +1,9 @@
 <script lang="ts">
-	import {route} from '$lib';
-	import {url} from '$lib/kit/paths';
+	import {route} from '#lib';
+	import {url} from '#lib/kit/paths.js';
 	import DefaultHead from '../lib/metadata/DefaultHead.svelte';
-	import {brand} from '$lib/metadata/brand';
-	import {lobby} from '$lib/context/index';
+	import {brand} from '#lib/metadata/brand.js';
+	import {lobby} from '#lib/context/index.js';
 	import config from '../web-config.json';
 </script>
 
@@ -60,12 +60,12 @@
 			<!-- Labelled exactly as `e2e/tests/home.e2e.ts` finds them. -->
 			<nav class="cta" aria-label="Game menu">
 				<a class="btn primary" href={route('/play/')}>Online</a>
-				<!-- TABLES, when the game has them (`$lib/game/lobby/table`). -->
+				<!-- TABLES, when the game has them (`#lib/game/lobby/table.js`). -->
 				{#if lobby}
 					<a class="btn" href={route('/lobby/')}>Tables</a>
 				{/if}
 				<!-- OFFLINE IS A WORLD, NOT A DEMO: a chain in this tab
-				     (`routes/offline/`, `$lib/offline.ts`). -->
+				     (`routes/offline/`, `#lib/offline.js`). -->
 				<a class="btn" href={route('/offline/')}>Offline</a>
 			</nav>
 			<a class="more" href="#how">How it works</a>
@@ -259,7 +259,7 @@
 		font-family: 'Cinzel';
 		/* imported through Vite, so the build fingerprints it and keeps the path
 		   relative (the app must work from IPFS) */
-		src: url('$lib/brand/fonts/Cinzel-VariableFont_wght.ttf') format('truetype');
+		src: url('#lib/brand/fonts/Cinzel-VariableFont_wght.ttf') format('truetype');
 		font-weight: 400 900;
 		font-display: swap;
 	}

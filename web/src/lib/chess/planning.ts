@@ -19,10 +19,10 @@
  * from the answers but the squares and verdicts they name.
  */
 import {derived, get, writable, type Readable} from 'svelte/store';
-import type {SubmissionState, SubmissionStore} from '$lib/game/core/submission';
-import type {OnchainStateValue} from '$lib/game/core/seams';
-import type {GameIdentity} from '$lib/game/identity';
-import {latestResult} from '$lib/game/simulation';
+import type {SubmissionState, SubmissionStore} from '#lib/game/core/submission.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
+import type {GameIdentity} from '#lib/game/identity.js';
+import {latestResult} from '#lib/game/simulation/index.js';
 import {PIECE_KIND, type BoardState, type Piece, type PieceKind} from './board';
 import {
 	deploymentAt,
