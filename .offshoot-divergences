@@ -70,7 +70,7 @@ web/src/lib/game/render/view-transform.ts a floor on the scale, so the board's a
 web/src/lib/embedded/wallet.ts            a fixed mnemonic, for a demo preset whose army ids derive from its accounts
 
 # The web app: chess's offline world and its pages
-web/src/lib/offline.ts                    the offline world on the template's steps ($lib/game/offline): chess's contracts, deploy and stake, pre-deployed seats, a table's seats as armies, and the demo presets with their own opener and wallet
+web/src/lib/offline.ts                    the offline world on the template's steps (#lib/game/offline): chess's contracts, deploy and stake, pre-deployed seats, a table's seats as armies, and the demo presets with their own opener and wallet
 web/src/lib/offline-players.ts            the world's seats play chess: they deploy armies, pass or ask the greedy bot, and never deploy at a table
 web/src/lib/offline-lobby.ts              the shorter key sentence of the mobile HUD
 web/src/lib/ui/offline-world/OfflineWorldBar.svelte the mobile HUD's brief copy
