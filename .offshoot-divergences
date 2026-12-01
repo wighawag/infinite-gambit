@@ -34,9 +34,8 @@ web/src/app.css                           hides the badge Netlify injects over t
 package.json                              infinite-gambit's root: its name, pinnace for the IPFS pin, and its "lan" hash
 pnpm-lock.yaml                            the lockfile of this workspace's dependencies (pinnace among them)
 contracts/package.json                    infinite-gambit-contracts: the package name and its license
-web/package.json                          infinite-gambit-web: the package name, its license and the contracts package it depends on
+web/package.json                          infinite-gambit-web: the package name, its license and the contracts package it depends on, and `#app-specific` naming chess's game.ts, not the reference game's
 helper-services/fuzd/package.json         infinite-gambit-fuzd: the package name and its license
-web/svelte.config.js                      the $app-specific alias names chess's game.ts, not the reference game's
 web/.env                                  PUBLIC_RENDERER, which board the play page draws (canvas or pixi)
 
 # The contracts: chess replaces the reference game's contract at the stem's paths
