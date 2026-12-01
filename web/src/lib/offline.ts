@@ -25,7 +25,10 @@ import {
 } from '#lib/offline-world.js';
 import {createContext, lobby as gameLobby} from '#lib/context/index.js';
 import type {Context} from '#lib/context/types.js';
-import {createOfflinePlayers, type OfflinePlayer} from '#lib/offline-players.js';
+import {
+	createOfflinePlayers,
+	type OfflinePlayer,
+} from '#lib/offline-players.js';
 import {createPublicClient, createWalletClient, custom} from 'viem';
 import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
 import {createPlayedTurnStore, type AiLevel} from '#lib/game/core/strategy.js';
@@ -68,7 +71,10 @@ import {
 	type WorldNodeProvider,
 } from '#lib/game/offline/index.js';
 import {resolveChessConfig} from '#lib/chess/config.js';
-import {awaitDeploymentsOf, firstArmyOf} from '#lib/chess/awaited-deployments.js';
+import {
+	awaitDeploymentsOf,
+	firstArmyOf,
+} from '#lib/chess/awaited-deployments.js';
 import type {Move} from '#lib/chess/commit-reveal.js';
 import {
 	PRESET_MNEMONIC,

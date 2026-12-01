@@ -6,7 +6,11 @@ import {playedSeatSecret} from '#lib/game/core/secret.js';
 import {createCycleReader} from '#lib/game/core/commit-reveal/cycle.js';
 import {chunkDueNext} from '#lib/game/core/commit-reveal/chain.js';
 import type {ChessConfig} from '#lib/chess/config.js';
-import {bondFor, buildMoveChain, deploymentAt} from '#lib/chess/commit-reveal.js';
+import {
+	bondFor,
+	buildMoveChain,
+	deploymentAt,
+} from '#lib/chess/commit-reveal.js';
 import {ARMY_STATUS, armyViewOf, type ArmyView} from '#lib/chess/armies.js';
 import {
 	countStillToDeploy,

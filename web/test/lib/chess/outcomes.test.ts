@@ -7,7 +7,11 @@ import {
 	outcomeOf,
 	type SquareOutcome,
 } from '#lib/chess/outcomes.js';
-import {createBoardReader, PIECE_KIND, type BoardState} from '#lib/chess/board.js';
+import {
+	createBoardReader,
+	PIECE_KIND,
+	type BoardState,
+} from '#lib/chess/board.js';
 import {mergeBoardView} from '#lib/chess/view.js';
 import {describeLastCycle} from '#lib/chess/ui/hud.js';
 import {positionOf, squareAt, zonesInRect} from '#lib/chess/squares.js';
