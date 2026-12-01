@@ -10,7 +10,7 @@ Start with `CONTEXT.md` (the words), then `work/specs/` (what we are building) a
 
 **Check how `pnpm` is reached before assuming** (`pnpm --version`; on some hosts it is not on PATH and lives at `~/.volta/bin/pnpm`, on others it is on PATH and volta is not installed at all).
 
-**`web/src/lib/deployments.ts` is generated and gitignored.** The root `prepare` script (`scripts/ensure-deployments.mjs`) creates it on install. A `check` failure inside `$lib/core` usually means it needs regenerating, not that shared code is broken.
+**`web/src/lib/deployments.ts` is generated and gitignored.** The root `prepare` script (`scripts/ensure-deployments.mjs`) creates it on install. A `check` failure inside `#lib/core` usually means it needs regenerating, not that shared code is broken.
 
 # frontend
 
@@ -72,5 +72,5 @@ If reality contradicts a spec or an ADR, change the document in the same commit 
 
 Only relevant when merging a new version of `template-commit-reveal` into this repo. Updates come as ordinary merges from the `stem` remote (`offshoot-fanout`), not through `offshoot update`: the histories were joined once (`e0f35b5e`), and offshoot's `template` branch and `.offshoot.json` are gone. offshoot's rename to `infinite-gambit` is therefore not re-applied: a template hunk that names `template-commit-reveal` arrives as such, or conflicts.
 
-- **Run `node scripts/check-dangling-imports.mjs`** (it is also the first step of `verify`). A hunk that merges cleanly can still import a file this repo deleted, most often the template's reference game (`$lib/placement`) once chess replaces it. `scripts/apply-omissions.sh` runs it for you when resolving modify/delete conflicts.
+- **Run `node scripts/check-dangling-imports.mjs`** (it is also the first step of `verify`). A hunk that merges cleanly can still import a file this repo deleted, most often the template's reference game (`#lib/placement`) once chess replaces it. `scripts/apply-omissions.sh` runs it for you when resolving modify/delete conflicts.
 - **List every template file this game deliberately deletes in `.offshoot-omissions`, with a reason**, so the next merge's modify/delete conflict is a lookup rather than an investigation.

@@ -162,9 +162,9 @@ web/e2e/tests/faucet.e2e.ts
 # The template ships a game of shared cells so that its seams are exercised;
 # this repo is a FINAL GAME and plays chess through those same seams instead.
 # The game's own client lives in `web/src/lib/chess` (aliased as
-# `$app-specific` in `web/svelte.config.js`), so a cascade that touches the
+# `#app-specific` in `web/package.json`'s imports), so a cascade that touches the
 # reference game conflicts here, and the resolution is always to keep it
-# deleted and port whatever framework change it carried into `$lib/chess`.
+# deleted and port whatever framework change it carried into `#lib/chess`.
 #
 # The reference game's client: its composition, config, commit-reveal adapter,
 # storage format, board reader and indexer, planning, preview, strategy,
