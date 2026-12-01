@@ -34,8 +34,8 @@
  * neither does a stone, which never moves (`docs/adr/0014`).
  */
 import {derived, type Readable} from 'svelte/store';
-import {latestResult, type LatestResult} from '$lib/game/simulation';
-import type {OnchainStateValue} from '$lib/game/core/seams';
+import {latestResult, type LatestResult} from '#lib/game/simulation/index.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
 import {ARMY_STATUS, type ArmyView} from './armies';
 import {PIECE_KIND, type BoardState, type Piece} from './board';
 import {piecesAround} from './planning';

@@ -12,14 +12,14 @@ import deployLobby from 'infinite-gambit-contracts/deploy/030_deploy_lobby.js';
  * `MAIN_PAGE` of `web/e2e/routes.ts`, whose `contract` names the same contract.
  *
  * HERE, CHESS'S CONTRACTS. Its `embedded/world.test.ts` is its own: it boots
- * `OFFLINE_DEPLOYMENT` of `$lib/offline` whole. What reads this file is the
+ * `OFFLINE_DEPLOYMENT` of `#lib/offline.js` whole. What reads this file is the
  * stem's `offline-world.test.ts`, which opens a world of these deploy scripts
  * at their default data (every contract the app's records name, so the
  * world's own check passes) and checks the opener, not the game.
  */
 export {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 
-/** The deploy scripts a world runs, in order (as `OFFLINE_DEPLOYMENT` of `$lib/offline` deploys). */
+/** The deploy scripts a world runs, in order (as `OFFLINE_DEPLOYMENT` of `#lib/offline.js` deploys). */
 export const APP_SCRIPTS = [
 	{id: '001_deploy_token', module: deployToken},
 	{id: '010_deploy_game', module: deployGame},

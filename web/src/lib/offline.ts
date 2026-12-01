@@ -9,49 +9,49 @@ import deployToken from 'infinite-gambit-contracts/deploy/001_deploy_token.js';
 import deployGame from 'infinite-gambit-contracts/deploy/010_deploy_game.js';
 import deployStakeSale from 'infinite-gambit-contracts/deploy/020_deploy_stake_sale.js';
 import deployLobby from 'infinite-gambit-contracts/deploy/030_deploy_lobby.js';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
-import {mintChainId} from '$lib/embedded/chain-id';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
+import {mintChainId} from '#lib/embedded/chain-id.js';
 import {
 	announceEmbeddedWallet,
 	type EmbeddedWallet,
-} from '$lib/embedded/wallet';
-import {offlineWorldNode} from '$lib/offline-node';
+} from '#lib/embedded/wallet.js';
+import {offlineWorldNode} from '#lib/offline-node.js';
 import {
 	OFFLINE_CHAIN_TIMING,
 	createOfflineBoot,
 	openOfflineWorld,
 	type OfflineBoot,
 	type OfflineBootStatus,
-} from '$lib/offline-world';
-import {createContext, lobby as gameLobby} from '$lib/context/index';
-import type {Context} from '$lib/context/types';
-import {createOfflinePlayers, type OfflinePlayer} from '$lib/offline-players';
+} from '#lib/offline-world.js';
+import {createContext, lobby as gameLobby} from '#lib/context/index.js';
+import type {Context} from '#lib/context/types.js';
+import {createOfflinePlayers, type OfflinePlayer} from '#lib/offline-players.js';
 import {createPublicClient, createWalletClient, custom} from 'viem';
-import {deployEverySeat, humanBootSeat} from '$lib/offline-boot';
-import {createPlayedTurnStore, type AiLevel} from '$lib/game/core/strategy';
-import type {TableChoice} from '$lib/game/lobby/lobby';
-import {offlineSeatLabels} from '$lib/game/lobby/offline-table';
+import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
+import {createPlayedTurnStore, type AiLevel} from '#lib/game/core/strategy.js';
+import type {TableChoice} from '#lib/game/lobby/lobby.js';
+import {offlineSeatLabels} from '#lib/game/lobby/offline-table.js';
 import {
 	createBytecodeSandbox,
 	type BytecodeSandbox,
-} from '$lib/game/simulation';
-import {pieceOf, type PieceKind} from '$lib/chess/board';
-import {armyViewOf} from '$lib/chess/armies';
-import {MOVE_STORAGE} from '$lib/chess/storage';
-import {readMaxPieceMoves} from '$lib/chess/piece-moves';
+} from '#lib/game/simulation/index.js';
+import {pieceOf, type PieceKind} from '#lib/chess/board.js';
+import {armyViewOf} from '#lib/chess/armies.js';
+import {MOVE_STORAGE} from '#lib/chess/storage.js';
+import {readMaxPieceMoves} from '#lib/chess/piece-moves.js';
 import {
 	CHESS_LEVELS,
 	GREEDY_LEVEL,
 	createChessStrategy,
-} from '$lib/chess/strategy';
-import {createPlayedKeys} from '$lib/game/core/played';
+} from '#lib/chess/strategy.js';
+import {createPlayedKeys} from '#lib/game/core/played.js';
 import {
 	MOST_SEATS,
 	humansAtThisDevice,
 	seatsPlayedByTheWorld,
 	type Table,
-} from '$lib/game/lobby/seats';
-import {showHotseat} from '$lib/game/lobby/hotseat';
+} from '#lib/game/lobby/seats.js';
+import {showHotseat} from '#lib/game/lobby/hotseat.js';
 import {
 	createOfflineWallet,
 	handOverBetweenThem,
@@ -66,10 +66,10 @@ import {
 	type OfflineWallet,
 	type TableAt,
 	type WorldNodeProvider,
-} from '$lib/game/offline';
-import {resolveChessConfig} from '$lib/chess/config';
-import {awaitDeploymentsOf, firstArmyOf} from '$lib/chess/awaited-deployments';
-import type {Move} from '$lib/chess/commit-reveal';
+} from '#lib/game/offline/index.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import {awaitDeploymentsOf, firstArmyOf} from '#lib/chess/awaited-deployments.js';
+import type {Move} from '#lib/chess/commit-reveal.js';
 import {
 	PRESET_MNEMONIC,
 	PRESET_SPAWN_SPACING,
@@ -77,15 +77,15 @@ import {
 	presetTable,
 	seatOwners,
 	type OfflinePreset,
-} from '$lib/offline-presets';
-import {playPresetSetup} from '$lib/offline-preset-setup';
-import {squareAt} from '$lib/chess/squares';
+} from '#lib/offline-presets.js';
+import {playPresetSetup} from '#lib/offline-preset-setup.js';
+import {squareAt} from '#lib/chess/squares.js';
 
 export {firstArmyOf};
 
 /**
  * THIS GAME'S OFFLINE WORLD: the composition, which is the half
- * `$lib/embedded` deliberately does not have.
+ * `#lib/embedded/index.js` deliberately does not have.
  *
  * `embedded-chain` is the MECHANISM's word and belongs to the framework;
  * `offline` is the EXPERIENCE a player chooses and belongs to the game,
@@ -125,25 +125,25 @@ export {firstArmyOf};
  *    the account's reserve, bought through the same rail a purchase uses. It
  *    makes nobody a member: only armies are, so every seat, the person's
  *    included, then DEPLOYS an army with it, and a fresh world does that for
- *    every seat before the board shows (`$lib/offline-boot`).
+ *    every seat before the board shows (`#lib/offline-boot.js`).
  *
  * 4. **Who else is in it**, which is the difference between a commit-reveal
  *    game and a demonstration of one. A cycle with a single waited-for member
  *    hides nothing and two of `advanceCycle`'s three conditions cannot be
  *    reached at all, so a world enrols at least THREE and plays all but one of
  *    them. HOW MANY is the player's, chosen at the lobby before the world
- *    boots (`$lib/game/lobby`, wired to this world by `$lib/offline-lobby`), and
+ *    boots (`#lib/game/lobby`, wired to this world by `#lib/offline-lobby.js`), and
  *    it arrives here as a TABLE of seats. What those players DO is
- *    `$lib/offline-players`; who is in each seat is `$lib/game/lobby/seats`,
+ *    `#lib/offline-players.js`; who is in each seat is `#lib/game/lobby/seats.js`,
  *    which is framework and shared. What is decided here is what each of them is
  *    GIVEN and how this game spells who they are, because that is what differs
  *    per branch and this file differs already.
  *
  * WHAT IS NOT THIS GAME'S IS NOT HERE: the world is opened and booted by
- * jolly-roger's `$lib/offline-world`, and its wallet, the walk of the table,
+ * jolly-roger's `#lib/offline-world.js`, and its wallet, the walk of the table,
  * the world's table, the people's sign-in and keys, the hotseat, the played
  * seats and what starts with the board are the template's steps
- * (`$lib/game/offline`), which this file composes around what this game
+ * (`#lib/game/offline/index.js`), which this file composes around what this game
  * decides (jolly-roger's plan, K2c). A demo preset keeps its own opener: its
  * world is never persisted, so there is nothing to restore.
  *
@@ -183,7 +183,7 @@ const ADMIN_ADDRESS = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8' as const;
 export const CHAIN_ID_STORAGE_KEY = 'offline-world:chain-id';
 /**
  * Where the address of the world's TABLE is kept, when the world is a table
- * (`$lib/game/lobby/offline-table`): written as soon as it is created, checked
+ * (`#lib/game/lobby/offline-table.js`): written as soon as it is created, checked
  * against the chain on every boot after, and forgotten with the world by the
  * lobby, which reads this key off this module. A WIRE from its first build.
  */
@@ -192,8 +192,8 @@ export const TABLE_STORAGE_KEY = 'offline-world:table';
 /**
  * HOTSEAT: how many people at this device this world can play, each their own
  * account in the world's wallet, passing the device between them
- * (`$lib/game/lobby/hotseat`). Every seat may be one. Read by the
- * byte-identical lobby off this module (`$lib/offline-lobby`); a game whose
+ * (`#lib/game/lobby/hotseat.js`). Every seat may be one. Read by the
+ * byte-identical lobby off this module (`#lib/offline-lobby.js`); a game whose
  * world does not export it offers no hotseat.
  */
 export const LOCAL_HUMANS_AT_MOST = MOST_SEATS;
@@ -201,7 +201,7 @@ export const LOCAL_HUMANS_AT_MOST = MOST_SEATS;
 /**
  * THE LEVELS A WORLD SEAT MAY PLAY AT, chosen per seat at the lobby: `greedy`
  * (captures the most valuable piece it can reach, else a random legal move;
- * `$lib/chess/strategy`) and `random` (deploys, then passes). Read by the
+ * `#lib/chess/strategy.js`) and `random` (deploys, then passes). Read by the
  * byte-identical lobby off this module.
  */
 export const AI_LEVELS: readonly AiLevel[] = CHESS_LEVELS;
@@ -214,7 +214,7 @@ export const AI_DEFAULT_LEVEL = GREEDY_LEVEL;
 /**
  * Where the world's machine seats keep the move they decided, between its
  * commit and its reveal. A WIRE from its first build, like the record it holds
- * (`$lib/game/core/strategy`): a record a later build cannot read is a seat
+ * (`#lib/game/core/strategy.js`): a record a later build cannot read is a seat
  * that cannot open its commitment, and an army that freezes.
  */
 export const PLAYED_TURNS_STORAGE_KEY = 'offline-world:played-turns';
@@ -264,7 +264,7 @@ export const OFFLINE_DEPLOYMENT = {
 			revealPhaseDuration: 0n,
 			// ENOUGH SPAWN POINTS FOR EVERY SEAT AT ONCE: a fresh world starts with
 			// every seat of the table deployed, each on its own spawn point, in one
-			// cycle (`$lib/offline-boot`), and a table has up to `MOST_SEATS`. The
+			// cycle (`#lib/offline-boot.js`), and a table has up to `MOST_SEATS`. The
 			// gas budget is measured at exactly this K (`GasBudget.test.ts`).
 			openSpawnPoints: OFFLINE_OPEN_SPAWN_POINTS,
 		},
@@ -286,7 +286,7 @@ export const OFFLINE_DEPLOYMENT = {
 } as const;
 
 /**
- * WHAT A DEMO PRESET'S WORLD DEPLOYS (`$lib/offline-presets`): the offline
+ * WHAT A DEMO PRESET'S WORLD DEPLOYS (`#lib/offline-presets.js`): the offline
  * deployment with ONE number changed, the tight spawn grid the contract tests
  * play on, so armies spawn next to each other. Everything else, the manual
  * policy and the gas figures included, is the offline world's own.
@@ -307,7 +307,7 @@ export type OfflineWorldStatus = OfflineBootStatus<ReadyWorld>;
 
 /**
  * THE WORLD'S OWN WALLET, announced at provisioning: the world switches its
- * accounts in hotseat (`$lib/game/offline`'s `createOfflineWallet`).
+ * accounts in hotseat (`#lib/game/offline/index.js`'s `createOfflineWallet`).
  */
 const wallet = createOfflineWallet();
 
@@ -324,7 +324,7 @@ const presetWallet = createOfflineWallet({
 
 /**
  * APP-SCOPED AND LAZY, and the lifetime is the decision rather than the
- * laziness (`$lib/offline-world`'s `createOfflineBoot`): nothing runs until a
+ * laziness (`#lib/offline-world.js`'s `createOfflineBoot`): nothing runs until a
  * page asks, a world is STATE rather than a view so a second start joins the
  * first, and a failed boot is dropped so a retry is possible.
  */
@@ -334,7 +334,7 @@ const boot = createOfflineBoot(
 );
 
 /**
- * THE DEMO PRESET THIS TAB IS PLAYING, if any (`$lib/offline-presets`): what
+ * THE DEMO PRESET THIS TAB IS PLAYING, if any (`#lib/offline-presets.js`): what
  * the page reads to show the preset's hint, its restart and its own failure.
  */
 const preset = writable<OfflinePreset | undefined>(undefined);
@@ -378,7 +378,7 @@ export function startOfflineWorld(params: {
 /**
  * A TABLE IN THIS WORLD: a game for the seats chosen, created by the first
  * person's account, every seat staked at it, started by the tab, ended after
- * `cycles`. Read by the byte-identical lobby off this module (`$lib/offline-lobby`):
+ * `cycles`. Read by the byte-identical lobby off this module (`#lib/offline-lobby.js`):
  * exporting it is what offers a table offline, and a game with online tables
  * must (`test/offline-tables-boundary.test.ts`). The world's own `Game` is
  * deployed beside it, and nobody is staked there.
@@ -460,7 +460,7 @@ function takeThePreset(
 
 /**
  * THIS GAME'S WORLD, composed of the steps every commit-reveal game's world
- * takes (`$lib/game/offline`) around what is this game's: its deployment, its
+ * takes (`#lib/game/offline/index.js`) around what is this game's: its deployment, its
  * stake, its armies deployed before the board shows, a preset's own opener,
  * wallet and opening, and how its world seats decide.
  */
@@ -622,7 +622,7 @@ async function buildOfflineWorld(
 	// EVERY SEAT DEPLOYS BEFORE THE FIRST CYCLE TURNS OVER: the people here and
 	// the seats the world plays. Only armies are members, so without this the
 	// first to deploy would close the commit phase on everyone else. See
-	// `$lib/chess/awaited-deployments`. Not at a table, whose members are its
+	// `#lib/chess/awaited-deployments.js`. Not at a table, whose members are its
 	// seats, each an army from the stake that seated it.
 	if (!where.table) {
 		awaitDeploymentsOf(world.deployments.get().chain.id, [
@@ -642,7 +642,7 @@ async function buildOfflineWorld(
 	});
 
 	/**
-	 * EVERY SEAT STARTS ON THE BOARD (`$lib/offline-boot`): the people's
+	 * EVERY SEAT STARTS ON THE BOARD (`#lib/offline-boot.js`): the people's
 	 * deployments signed by the world's own wallet, the seats the world plays
 	 * deploying through their own loop in the same cycle. AFTER provisioning
 	 * (the stakes are bought) and BEFORE the world is ready and its loops start,
@@ -838,7 +838,7 @@ function walletSender(
 }
 
 /**
- * Play a preset's opening on its fresh world (`$lib/offline-preset-setup`):
+ * Play a preset's opening on its fresh world (`#lib/offline-preset-setup.js`):
  * the people sign with the world's wallet, the world's seats with their keys.
  */
 async function setUpPreset(params: {
@@ -892,11 +892,11 @@ async function setUpPreset(params: {
 
 /**
  * FETCH THE RULES SANDBOX'S WORKER ONCE, while the network is still there, so
- * a preset plays with it off (`$lib/offline-presets`: the demo is filmed with
+ * a preset plays with it off (`#lib/offline-presets.js`: the demo is filmed with
  * the Wi-Fi off).
  *
  * The board checks every move against the contract's rules in a sandbox that
- * runs in a Worker of its own (`$lib/game/simulation`), created on the first
+ * runs in a Worker of its own (`#lib/game/simulation/index.js`), created on the first
  * check. The app's service worker precaches every file of the build EXCEPT the
  * Worker bundles (SvelteKit's `build` list does not name them), and keeps what
  * it fetches at run time. So a sandbox first made with the network off has no
@@ -944,7 +944,7 @@ function inMemoryStorage(): Pick<Storage, 'getItem' | 'setItem'> {
 
 /**
  * How the offline chain describes itself, for a preset's opener: the normal
- * world's (`$lib/offline-world`'s opener names it so too), the local chain's
+ * world's (`#lib/offline-world.js`'s opener names it so too), the local chain's
  * own properties read out of the deploy config rather than typed again
  * (`expectedWorstGasPrice` and `creditsGasMultiplier` are what denominate the
  * play key's gas in MOVES, and a second copy of either is a number that can
@@ -958,12 +958,12 @@ const OFFLINE_CHAIN = {
 };
 
 /**
- * Boot a DEMO PRESET's world (`$lib/offline-presets`): the offline deployment on
+ * Boot a DEMO PRESET's world (`#lib/offline-presets.js`): the offline deployment on
  * the tight spawn grid, NEVER PERSISTED. No IndexedDB for the chain (its node
  * runs in a Worker as the normal world's does, with nothing to save to) and no
  * store for the deployment records, so there is no restore to check either:
  * every build is a first boot, and disposing the node is the end of it. Its
- * own opener for that reason: `$lib/offline-world`'s persists and restores.
+ * own opener for that reason: `#lib/offline-world.js`'s persists and restores.
  *
  * The people's wallet derives from a FIXED mnemonic, so the preset gives the
  * same accounts, and the same army ids, every time (`presetWallet`).
@@ -1013,8 +1013,8 @@ async function openPresetWorld(
  *    online purchase uses, so the offline world exercises the contract path the
  *    online one depends on. It makes nobody a member: only armies are, so the
  *    world deploys an army with it for the person before the board shows
- *    (`$lib/offline-boot`), and every seat the world plays deploys one too
- *    (`$lib/offline-players`).
+ *    (`#lib/offline-boot.js`), and every seat the world plays deploys one too
+ *    (`#lib/offline-players.js`).
  * 4. **EVERYONE ELSE AT THE TABLE**, which is gas and a stake for every seat
  *    the lobby laid out and is the same three things over again. They are given
  *    exactly what the human is given and nothing more, so what the world can
@@ -1028,7 +1028,7 @@ async function openPresetWorld(
  * let alone register it. What has changed is who does it once it exists. The
  * world does, in the step that asks for that signature and is therefore the
  * first moment there is an address to register - see `seatTheHumans`
- * (`$lib/game/offline`).
+ * (`#lib/game/offline/index.js`).
  *
  * ASKING WAS RIGHT WHEN THE WORLD HAD ONE MEMBER, AND IS NOT NOW. With one
  * member that press was the only thing in the whole world that the player was
@@ -1065,7 +1065,7 @@ async function provisionOfflinePlayer(params: {
 }) {
 	const {env, node, table} = params;
 
-	// A WALLET AND GAS, for every seat (`$lib/game/offline`'s
+	// A WALLET AND GAS, for every seat (`#lib/game/offline/index.js`'s
 	// `createOfflineWallet`, which says why gas is refilled on every boot and a
 	// stake never is).
 	params.onStep('handing the player a wallet');

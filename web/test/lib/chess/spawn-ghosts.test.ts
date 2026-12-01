@@ -1,16 +1,16 @@
 import {describe, expect, it} from 'vitest';
 import {get, writable} from 'svelte/store';
-import type {OnchainStateValue} from '$lib/game/core/seams';
-import {PIECE_KIND, type BoardState} from '$lib/chess/board';
-import {noOutcomes} from '$lib/chess/outcomes';
-import {squareAt} from '$lib/chess/squares';
-import {mergeBoardView} from '$lib/chess/view';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
+import {PIECE_KIND, type BoardState} from '#lib/chess/board.js';
+import {noOutcomes} from '#lib/chess/outcomes.js';
+import {squareAt} from '#lib/chess/squares.js';
+import {mergeBoardView} from '#lib/chess/view.js';
 import {
 	createHoveredSpawnPoint,
 	createSpawnGhosts,
 	withSpawnGhosts,
 	type SimulateDeployment,
-} from '$lib/chess/spawn-ghosts';
+} from '#lib/chess/spawn-ghosts.js';
 import {
 	BREATH_LOW,
 	BREATH_MS,
@@ -20,7 +20,7 @@ import {
 	OPEN_GHOST_ALPHA,
 	overlayModel,
 	pieceLooks,
-} from '$lib/chess/render/pixi/view-model';
+} from '#lib/chess/render/pixi/view-model.js';
 
 /**
  * AN OPEN SPAWN POINT IS DRAWN AS THE ARMY THAT WOULD STAND THERE: asked of

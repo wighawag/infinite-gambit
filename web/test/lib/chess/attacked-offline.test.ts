@@ -1,13 +1,13 @@
 import {describe, it, expect, afterEach} from 'vitest';
 import {createNode} from 'webevm';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
-import {OFFLINE_DEPLOYMENT} from '$lib/offline';
-import {createBytecodeSandbox} from '$lib/game/simulation';
-import {attackedSquares, attackersOf} from '$lib/chess/attacked';
-import {PIECE_KIND, type Piece} from '$lib/chess/board';
-import {ARMY_STATUS, type ArmyView} from '$lib/chess/armies';
-import {positionOf, squareAt} from '$lib/chess/squares';
+import {OFFLINE_DEPLOYMENT} from '#lib/offline.js';
+import {createBytecodeSandbox} from '#lib/game/simulation/index.js';
+import {attackedSquares, attackersOf} from '#lib/chess/attacked.js';
+import {PIECE_KIND, type Piece} from '#lib/chess/board.js';
+import {ARMY_STATUS, type ArmyView} from '#lib/chess/armies.js';
+import {positionOf, squareAt} from '#lib/chess/squares.js';
 
 /**
  * THE OVERLAY IS THE CONTRACT'S RULE: the attacked squares of a board, worked

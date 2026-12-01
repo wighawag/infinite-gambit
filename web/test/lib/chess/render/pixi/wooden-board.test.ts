@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {MAPLE, ROSEWOOD, woodPixels} from '$lib/chess/render/pixi/wood';
+import {MAPLE, ROSEWOOD, woodPixels} from '#lib/chess/render/pixi/wood.js';
 import {
 	EXIT_QUIET_BELOW,
 	GLYPHS_BELOW,
@@ -10,17 +10,17 @@ import {
 	exitLook,
 	pieceMode,
 	isLight,
-} from '$lib/chess/render/pixi/squares';
+} from '#lib/chess/render/pixi/squares.js';
 import {
 	FINISHES,
 	KINDS,
 	partRoles,
 	pieceKey,
 	svgFor,
-} from '$lib/chess/render/pixi/piece-art';
-import pieces from '$lib/chess/render/pixi/pieces.json';
+} from '#lib/chess/render/pixi/piece-art.js';
+import pieces from '#lib/chess/render/pixi/pieces.json';
 
-// The wooden board's pure half (`$lib/chess/render/pixi/`), ported from
+// The wooden board's pure half (`#lib/chess/render/pixi/`), ported from
 // `spikes/pixi-wood-board/`. The pixi half needs a GPU and is not tested here.
 
 describe('the squares', () => {

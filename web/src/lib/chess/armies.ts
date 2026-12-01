@@ -8,7 +8,7 @@
  */
 import {derived, get, writable, type Readable} from 'svelte/store';
 import type {Abi, PublicClient} from 'viem';
-import type {ActiveIdentityStore, GameIdentity} from '$lib/game/identity';
+import type {ActiveIdentityStore, GameIdentity} from '#lib/game/identity.js';
 
 /** `UsingGameTypes.ArmyStatus`, by value. The order is the contract's. */
 export const ARMY_STATUS = {

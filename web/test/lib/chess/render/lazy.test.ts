@@ -1,6 +1,6 @@
 import {describe, it, expect, vi} from 'vitest';
-import type {Frame, GameRenderer} from '$lib/game/core/seams';
-import {lazyRenderer} from '$lib/chess/render/lazy';
+import type {Frame, GameRenderer} from '#lib/game/core/seams.js';
+import {lazyRenderer} from '#lib/chess/render/lazy.js';
 
 function fake() {
 	return {

@@ -6,10 +6,10 @@ import {
 	describeRevealDeadline,
 	describeSubmission,
 	REVEAL_DEADLINE_WARNING_SHARE,
-} from '$lib/chess/ui/hud';
-import {SignerOutOfFundsError} from '$lib/game/core/commit-reveal/errors';
-import {ARMY_STATUS} from '$lib/chess/armies';
-import {squareAt} from '$lib/chess/squares';
+} from '#lib/chess/ui/hud.js';
+import {SignerOutOfFundsError} from '#lib/game/core/commit-reveal/errors.js';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
+import {squareAt} from '#lib/chess/squares.js';
 
 /** What the HUD says about an army and its deployment, as plain functions. */
 

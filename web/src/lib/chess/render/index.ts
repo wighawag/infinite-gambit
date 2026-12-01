@@ -3,7 +3,7 @@
  * `PUBLIC_RENDERER` (see `web/.env`):
  *
  * - `canvas` (the default, also when empty): the IMMEDIATE canvas-2d host
- *   (`$lib/game/render/canvas2d`), redrawing the board every frame from the
+ *   (`#lib/game/render/canvas2d`), redrawing the board every frame from the
  *   view state. It needs no art pipeline.
  * - `pixi`: the wooden board (`./pixi/`, see its README) on the template's
  *   pixi host. Not the default yet: making it so is `chess-pixi-switch`.
@@ -22,8 +22,8 @@
  */
 import {env} from '$env/dynamic/public';
 import type {Container} from 'pixi.js';
-import type {GameRenderer} from '$lib/game/core/seams';
-import type {ViewStateStore} from '$lib/view';
+import type {GameRenderer} from '#lib/game/core/seams.js';
+import type {ViewStateStore} from '#lib/view/index.js';
 import type {BoardView} from '../view';
 import {PICK_RADIUS} from '../planning';
 import {createChessBoardRenderer} from './board';
@@ -71,10 +71,10 @@ function loadPixiRenderer() {
 export const loadCanvasComponent = () =>
 	renderer() === 'pixi'
 		? Promise.all([
-				import('$lib/chess/render/pixi/WoodenBoardCanvas.svelte'),
+				import('#lib/chess/render/pixi/WoodenBoardCanvas.svelte'),
 				loadPixiRenderer(),
 			]).then(([host]) => host)
-		: import('$lib/game/render/canvas2d/Canvas2DCanvas.svelte');
+		: import('#lib/game/render/canvas2d/Canvas2DCanvas.svelte');
 
 export function createGameRenderer(params: {
 	viewState: ViewStateStore<BoardView>;

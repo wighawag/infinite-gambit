@@ -3,7 +3,7 @@
  * moves and the joins between squares. Ported from
  * `spikes/pixi-wood-board/src/board.ts`. It is wood at every zoom: there is no
  * flat fallback. What bounds the square pool is the camera's `minScale`
- * (`$lib/chess/config.ts`), not a switch here.
+ * (`#lib/chess/config.js`), not a switch here.
  *
  * Each square samples one of FRAMES windows of one shared texture per wood,
  * rather than having its own texture or the board being one tiled texture: all

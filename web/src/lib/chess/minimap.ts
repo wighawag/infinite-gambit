@@ -14,8 +14,8 @@
  * fraction of its size ({@link minimapPoint}).
  */
 import {derived, get, type Readable} from 'svelte/store';
-import type {Camera, CameraWatcher} from '$lib/game/render/camera';
-import type {OnchainStateValue} from '$lib/game/core/seams';
+import type {Camera, CameraWatcher} from '#lib/game/render/camera.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
 import {ARMY_STATUS, type ArmyView} from './armies';
 import {positionOf, type Position} from './squares';
 import {armyColour, armyColoursOf, YOUR_COLOUR} from './render/style';

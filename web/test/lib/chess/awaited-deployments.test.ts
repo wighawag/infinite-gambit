@@ -5,8 +5,8 @@ import {
 	countStillToDeploy,
 	firstArmyOf,
 	withAwaitedDeployments,
-} from '$lib/chess/awaited-deployments';
-import {advancePermitted} from '$lib/game/core/advance';
+} from '#lib/chess/awaited-deployments.js';
+import {advancePermitted} from '#lib/game/core/advance.js';
 
 /**
  * A world that seats everyone before the first cycle waits for every seat to

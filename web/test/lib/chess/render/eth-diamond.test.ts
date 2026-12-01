@@ -3,9 +3,9 @@ import {
 	ethDiamond,
 	exitDiamonds,
 	kingBadge,
-} from '$lib/chess/render/eth-diamond';
-import {INLAY} from '$lib/chess/render/pixi/piece-art';
-import {exitsIn, isExitSquare} from '$lib/chess/exits';
+} from '#lib/chess/render/eth-diamond.js';
+import {INLAY} from '#lib/chess/render/pixi/piece-art.js';
+import {exitsIn, isExitSquare} from '#lib/chess/exits.js';
 
 const bounds = {minX: -20, maxX: 20, minY: -20, maxY: 20};
 

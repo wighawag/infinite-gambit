@@ -3,7 +3,7 @@
  *
  * `core.ts` is jolly-roger's, merged down from upstream and best left alone;
  * this file is chess composed on the commit-reveal skeleton
- * (`$lib/game/core/commit-reveal-game`). The skeleton owns the WIRING (which
+ * (`#lib/game/core/commit-reveal-game.js`). The skeleton owns the WIRING (which
  * store re-checks what, and when); this file hands it the game's parts.
  *
  * Constructed synchronously and off-browser, like the core half: nothing here
@@ -11,28 +11,28 @@
  */
 import {derived, get, writable, type Readable} from 'svelte/store';
 import {env} from '$env/dynamic/public';
-import type {CoreServices} from '$lib/context/core';
-import type {SignerGrant} from '$lib/ui/delegation/grant';
-import type {ChainTimeStore} from '$lib/game/core/chain-time';
-import type {CycleInfoStore, ThreePhase, TwoPhase} from '$lib/game/core/cycle';
-import type {SubmissionStore} from '$lib/game/core/submission';
-import type {CycleAdvanceStore} from '$lib/game/core/advance';
-import type {ActiveIdentityStore, GameIdentity} from '$lib/game/identity';
-import type {RecoveryStore} from '$lib/game/core/recovery';
-import type {CyclePhase} from '$lib/game/core/cycle-phase';
+import type {CoreServices} from '#lib/context/core.js';
+import type {SignerGrant} from '#lib/ui/delegation/grant.js';
+import type {ChainTimeStore} from '#lib/game/core/chain-time.js';
+import type {CycleInfoStore, ThreePhase, TwoPhase} from '#lib/game/core/cycle.js';
+import type {SubmissionStore} from '#lib/game/core/submission.js';
+import type {CycleAdvanceStore} from '#lib/game/core/advance.js';
+import type {ActiveIdentityStore, GameIdentity} from '#lib/game/identity.js';
+import type {RecoveryStore} from '#lib/game/core/recovery.js';
+import type {CyclePhase} from '#lib/game/core/cycle-phase.js';
 import {
 	createCommitRevealGame,
 	type SavedTurn,
 	type SetupNeeded as FrameworkSetupNeeded,
-} from '$lib/game/core/commit-reveal-game';
-import type {AcquisitionStore} from '$lib/game/acquire';
-import type {CameraControl, CameraWatcher} from '$lib/game/render/camera';
-import type {CanvasEventEmitter} from '$lib/game/render/events';
-import type {GameRenderer, OnchainStateValue} from '$lib/game/core/seams';
-import type {OnchainStateStore} from '$lib/onchain/state';
-import type {ViewStateStore} from '$lib/view';
-import {isEmbeddedChainId} from '$lib/embedded/chain-id';
-import {resolveURLForThisPage} from '$lib/core/env/same-host';
+} from '#lib/game/core/commit-reveal-game.js';
+import type {AcquisitionStore} from '#lib/game/acquire/index.js';
+import type {CameraControl, CameraWatcher} from '#lib/game/render/camera.js';
+import type {CanvasEventEmitter} from '#lib/game/render/events.js';
+import type {GameRenderer, OnchainStateValue} from '#lib/game/core/seams.js';
+import type {OnchainStateStore} from '#lib/onchain/state.js';
+import type {ViewStateStore} from '#lib/view/index.js';
+import {isEmbeddedChainId} from '#lib/embedded/chain-id.js';
+import {resolveURLForThisPage} from '#lib/core/env/same-host.js';
 
 // ---------------------------------------------------------------------------
 // The `with/fuzd` layer: the reveal sent by fuzd, so it happens without this
@@ -48,7 +48,7 @@ import {
 	scheduledTurn,
 	type FuzdExtensions,
 	type ScheduledReveal,
-} from '$lib/fuzd';
+} from '#lib/fuzd/index.js';
 
 // ---------------------------------------------------------------------------
 // The game itself.
@@ -65,7 +65,7 @@ import {MOVE_STORAGE} from './storage';
 import {
 	createAccountDataSubmissionStorage,
 	storedTurnsFor,
-} from '$lib/game/core/commit-reveal/storage';
+} from '#lib/game/core/commit-reveal/storage.js';
 import {
 	createPlanning,
 	createWholeMoveGuard,
@@ -73,11 +73,11 @@ import {
 	type PlanningStore,
 } from './planning';
 import {readMaxPieceMoves, type WholeMoveCall} from './piece-moves';
-import {createCycleReader} from '$lib/game/core/commit-reveal/cycle';
+import {createCycleReader} from '#lib/game/core/commit-reveal/cycle.js';
 import {
 	createAttendanceReader,
 	createCycleAdvancer,
-} from '$lib/game/core/commit-reveal/advance';
+} from '#lib/game/core/commit-reveal/advance.js';
 import {holdResolvingCycle, type HeldBoardState} from './hold';
 import {holdPlanUntilBoardReleases} from './display-plan';
 import {
@@ -85,7 +85,7 @@ import {
 	createSpawnGhosts,
 	withSpawnGhosts,
 } from './spawn-ghosts';
-import {SignerOutOfFundsError} from '$lib/game/core/commit-reveal/errors';
+import {SignerOutOfFundsError} from '#lib/game/core/commit-reveal/errors.js';
 import {createAccountReserve, type ReserveStore} from './reserve';
 import {createStakeAcquisition} from './acquisition';
 import {
@@ -104,7 +104,7 @@ import {squareAt} from './squares';
 import {mergeBoardView, type BoardView} from './view';
 import {createDeploymentPreview, withPreview} from './preview';
 import {createAttackedSquares, withAttacked} from './attacked';
-import {createBytecodeSandbox} from '$lib/game/simulation';
+import {createBytecodeSandbox} from '#lib/game/simulation/index.js';
 import {createGameRenderer, type GameSurface} from './render';
 import {createExitPayout, type ExitPayoutStore} from './exits';
 import {
@@ -119,7 +119,7 @@ import {
 	countStillToDeploy,
 	withAwaitedDeployments,
 } from './awaited-deployments';
-import type {TableStore} from '$lib/game/lobby/table';
+import type {TableStore} from '#lib/game/lobby/table.js';
 import {
 	createCameraFollow,
 	followTarget,

@@ -1,32 +1,32 @@
 import {describe, it, expect, afterEach} from 'vitest';
 import {bytesToHex} from 'viem';
 import {mnemonicToAccount} from 'viem/accounts';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 import {
 	OFFLINE_DEPLOYMENT,
 	firstArmyOf,
 	playedByTheWorld,
 	stakeForOfflinePlayer,
-} from '$lib/offline';
-import {deployEverySeat, humanBootSeat} from '$lib/offline-boot';
-import {createOfflinePlayers, spawnPointForSeat} from '$lib/offline-players';
-import {createPlayedKeys} from '$lib/game/core/played';
+} from '#lib/offline.js';
+import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
+import {createOfflinePlayers, spawnPointForSeat} from '#lib/offline-players.js';
+import {createPlayedKeys} from '#lib/game/core/played.js';
 import {
 	MOST_SEATS,
 	SEAT_CHOICES,
 	seatsPlayedByTheWorld,
 	tableOf,
-} from '$lib/game/lobby/seats';
-import {resolveChessConfig} from '$lib/chess/config';
-import {ARMY_STATUS, armyViewOf, type ArmyView} from '$lib/chess/armies';
+} from '#lib/game/lobby/seats.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import {ARMY_STATUS, armyViewOf, type ArmyView} from '#lib/chess/armies.js';
 
 /**
  * A FRESH OFFLINE WORLD OPENS WITH EVERY SEAT DEPLOYED, driven against a real
  * chain in node (no `.svelte.` infix: the `server` project).
  *
  * The people sign with keys this file holds, standing in for the world's own
- * burner wallet (which `$lib/offline` hands the boot in a browser): what is
+ * burner wallet (which `#lib/offline.js` hands the boot in a browser): what is
  * asserted is the boot's behaviour on chain, not who signs.
  */
 
@@ -60,7 +60,7 @@ type Sends = {address: `0x${string}`; functionName: string}[];
 
 /**
  * A world for a table of `seats`, `humans` of them people, provisioned the way
- * `$lib/offline` does it (gas and one stake for every seat, nobody a member),
+ * `#lib/offline.js` does it (gas and one stake for every seat, nobody a member),
  * and a boot that can be cut off at any send, as a closed tab would.
  */
 async function setup(seats: number, humans: number) {

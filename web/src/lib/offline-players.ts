@@ -1,34 +1,34 @@
-import type {DeploymentsStore} from '$lib/deployments-store';
-import type {EIP1193ProviderLike} from '$lib/embedded';
+import type {DeploymentsStore} from '#lib/deployments-store.js';
+import type {EIP1193ProviderLike} from '#lib/embedded/index.js';
 import {
 	createPlayedKeys,
 	createSerialisedLoop,
 	type SerialisedLoop,
-} from '$lib/game/core/played';
-import {playedSeatSecret} from '$lib/game/core/secret';
-import {LOBBY_ABI} from '$lib/game/lobby/table';
+} from '#lib/game/core/played.js';
+import {playedSeatSecret} from '#lib/game/core/secret.js';
+import {LOBBY_ABI} from '#lib/game/lobby/table.js';
 import {
 	RANDOM_LEVEL,
 	decidePlayedTurn,
 	seededRandom,
 	type PlayedTurnStore,
 	type Strategy,
-} from '$lib/game/core/strategy';
-import {createCycleReader} from '$lib/game/core/commit-reveal/cycle';
-import {chunkDueNext} from '$lib/game/core/commit-reveal/chain';
-import type {ChessConfig} from '$lib/chess/config';
+} from '#lib/game/core/strategy.js';
+import {createCycleReader} from '#lib/game/core/commit-reveal/cycle.js';
+import {chunkDueNext} from '#lib/game/core/commit-reveal/chain.js';
+import type {ChessConfig} from '#lib/chess/config.js';
 import {
 	bondFor,
 	buildMoveChain,
 	deploymentAt,
 	type Move,
-} from '$lib/chess/commit-reveal';
+} from '#lib/chess/commit-reveal.js';
 import {
 	ARMY_STATUS,
 	armyViewOf,
 	chooseArmy,
 	type ArmyView,
-} from '$lib/chess/armies';
+} from '#lib/chess/armies.js';
 
 /**
  * THE OTHER PLAYERS IN THE OFFLINE WORLD, because a commit-reveal game with one
@@ -43,7 +43,7 @@ import {
  * the cycle until it has deployed one (`docs/adr/0006-stake-erc20-reserve-exit-only.md`).
  * So a seat's first submission is a DEPLOYMENT, at an open spawn point it can
  * work out again at reveal time. After that, at the `greedy` level, it asks the
- * game's STRATEGY (`$lib/chess/strategy`, through `$lib/game/core/strategy`)
+ * game's STRATEGY (`#lib/chess/strategy.js`, through `#lib/game/core/strategy.js`)
  * for one move each cycle, in the commit phase, and the move it decided is
  * STORED before it is committed, because a move that depends on the board
  * cannot be re-derived once the board has moved. At `random` it PASSES (an
@@ -63,7 +63,7 @@ import {
  *
  * IT DEPLOYS AT ONCE, and the cycle does not run away with it: the world names
  * every seat, the people's included, as deployments its cycle waits for
- * (`$lib/chess/awaited-deployments`), so no commit phase closes before each of
+ * (`#lib/chess/awaited-deployments.js`), so no commit phase closes before each of
  * them has deployed.
  *
  * THEY HOLD NOTHING IN MEMORY, AND THAT IS THE LOAD-BEARING PROPERTY. The
@@ -142,7 +142,7 @@ const PASS: readonly Move[] = [];
  * takes the `k`th from the FAR end, so two seats never pick the same spawn
  * point and a person, who is likelier to pick one near the origin, rarely
  * collides with a seat. A fresh world's opening deployments of the PEOPLE use
- * the same rule, numbered after the world's seats (`$lib/offline-boot`).
+ * the same rule, numbered after the world's seats (`#lib/offline-boot.js`).
  */
 export function spawnPointForSeat(
 	seat: number,
@@ -194,7 +194,7 @@ export function createOfflinePlayers(params: {
 	const readCycle = createCycleReader({publicClient, contract: game});
 
 	/**
-	 * AT A TABLE (`$lib/game/lobby/table`) THE SEATS PLAY ITS LIFE AND NO MORE:
+	 * AT A TABLE (`#lib/game/lobby/table.js`) THE SEATS PLAY ITS LIFE AND NO MORE:
 	 * nothing is committed before its start (nobody is waited for yet) nor
 	 * after its last cycle (it has ended), where the contract refuses every
 	 * commitment and a pass would retry a revert for ever; what they committed

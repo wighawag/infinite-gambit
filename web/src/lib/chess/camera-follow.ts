@@ -7,15 +7,15 @@
  * the registry is already read whole, so following costs no extra fetch
  * (`docs/adr/0007-rules-live-only-in-the-contract.md`).
  *
- * The camera is the template's (`$lib/game/render/camera`) and is not changed:
+ * The camera is the template's (`#lib/game/render/camera.js`) and is not changed:
  * this only calls `follow` on it, and watches its transform to notice a move it
  * did not make. ANY such move lets go (a drag, a key, a zoom about the pointer),
  * so whatever input the host grows, the player is never dragged back to their
  * army against a pan. `recentre` comes back.
  */
 import {derived, writable, type Readable} from 'svelte/store';
-import type {CameraControl} from '$lib/game/render/camera';
-import type {OnchainStateValue} from '$lib/game/core/seams';
+import type {CameraControl} from '#lib/game/render/camera.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
 import {ARMY_STATUS, type ArmyView} from './armies';
 import {positionOf, type Position} from './squares';
 

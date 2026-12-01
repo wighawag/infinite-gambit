@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
-import {ARMY_STATUS, chooseArmy, type ArmyStatus} from '$lib/chess/armies';
-import {stakeNeeded} from '$lib/chess/context';
-import {tableClaimOf, type TableOutcome} from '$lib/chess/table-payout';
+import {ARMY_STATUS, chooseArmy, type ArmyStatus} from '#lib/chess/armies.js';
+import {stakeNeeded} from '#lib/chess/context.js';
+import {tableClaimOf, type TableOutcome} from '#lib/chess/table-payout.js';
 
 /**
  * AT A TABLE THE SEAT IS THE ARMY (`chess-tables`): bought in, never deployed.

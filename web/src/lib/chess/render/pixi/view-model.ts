@@ -292,7 +292,7 @@ export function looksDiffer(a: PieceLook, b: PieceLook): boolean {
 
 /**
  * Group exit squares into exits, each named by its top-left square, with its
- * span. The squares come from `$lib/chess/exits.ts`, so this works for a
+ * span. The squares come from `#lib/chess/exits.js`, so this works for a
  * 1-square exit and for a 2 x 2 block alike: a square is a top-left when
  * neither its left nor its upper neighbour is an exit, and the exit spans 2 when
  * its right neighbour is one. Pass squares from a slightly larger area than the

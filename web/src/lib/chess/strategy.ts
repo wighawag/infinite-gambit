@@ -27,13 +27,13 @@
  * the simulation. It decides in the COMMIT phase, when the board is the one the
  * cycle started with, which is the board the route judges a move against.
  *
- * Logic only: no store, no component. `$lib/offline` wires it to the world.
+ * Logic only: no store, no component. `#lib/offline.js` wires it to the world.
  */
 import {
 	RANDOM_LEVEL,
 	type AiLevel,
 	type Strategy,
-} from '$lib/game/core/strategy';
+} from '#lib/game/core/strategy.js';
 import {ARMY_STATUS, type ArmyView} from './armies';
 import {PIECE_KIND, type Piece, type PieceKind} from './board';
 import type {Move} from './commit-reveal';

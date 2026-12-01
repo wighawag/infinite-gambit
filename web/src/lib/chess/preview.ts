@@ -3,13 +3,13 @@
  *
  * The rule is `ChessRules.layout`, exposed by the Simulation route as
  * `previewDeployment` and run from its deployed bytecode in this client's
- * sandbox (`$lib/game/simulation`), never a TypeScript copy of it
+ * sandbox (`#lib/game/simulation/index.js`), never a TypeScript copy of it
  * (`docs/adr/0007-rules-live-only-in-the-contract.md`). The view merge is
  * synchronous and the sandbox is not, so the plan feeds `latestResult` and the
  * merge reads the last answer for the plan as it is NOW.
  */
 import {derived, type Readable} from 'svelte/store';
-import {latestResult, type LatestResult} from '$lib/game/simulation';
+import {latestResult, type LatestResult} from '#lib/game/simulation/index.js';
 import {pieceOf, type Piece} from './board';
 import type {LocalPlan} from './view';
 

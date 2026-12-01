@@ -1,16 +1,16 @@
 import {describe, it, expect} from 'vitest';
-import {ARMY_STATUS, type ArmyView} from '$lib/chess/armies';
-import {squareAt} from '$lib/chess/squares';
+import {ARMY_STATUS, type ArmyView} from '#lib/chess/armies.js';
+import {squareAt} from '#lib/chess/squares.js';
 import {
 	frozenArmiesOf,
 	kingsOf,
 	mergeBoardView,
 	stonesOf,
-} from '$lib/chess/view';
-import {PIECE_KIND, type Piece} from '$lib/chess/board';
-import {noOutcomes} from '$lib/chess/outcomes';
-import {describeCountdown, formatCountdown} from '$lib/chess/ui/hud';
-import type {CycleInfo} from '$lib/game/core/cycle';
+} from '#lib/chess/view.js';
+import {PIECE_KIND, type Piece} from '#lib/chess/board.js';
+import {noOutcomes} from '#lib/chess/outcomes.js';
+import {describeCountdown, formatCountdown} from '#lib/chess/ui/hud.js';
+import type {CycleInfo} from '#lib/game/core/cycle.js';
 
 /**
  * WHAT A PLAYER JUDGES A CYCLE BY (stories 46 and 47): every king labelled

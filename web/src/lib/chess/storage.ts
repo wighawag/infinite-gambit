@@ -1,11 +1,11 @@
 /**
  * Where this game's pending submission is kept between page loads.
  *
- * The storage is the base's client's (`$lib/game/core/commit-reveal/storage`),
+ * The storage is the base's client's (`#lib/game/core/commit-reveal/storage.js`),
  * in the ACCOUNT DATA: the plan and every committed turn, synced and encrypted
  * wherever the account data is. What is this game's is the FORMAT below: how
  * one move is written. Its KEY is the base's, scoped by chain, contract and
- * identity, and the identity here is an ARMY id (`$lib/game/identity`), so no
+ * identity, and the identity here is an ARMY id (`#lib/game/identity.js`), so no
  * record written by the template's game (keyed by an account) can ever be read
  * as one of these.
  *
@@ -26,9 +26,9 @@ import {
 	type AccountDataSubmissionStorage,
 	type SubmissionAccountData,
 	type SubmissionStorageFormat,
-} from '$lib/game/core/commit-reveal/storage';
-import type {SubmissionStorage} from '$lib/game/core/submission';
-import type {GameIdentity} from '$lib/game/identity';
+} from '#lib/game/core/commit-reveal/storage.js';
+import type {SubmissionStorage} from '#lib/game/core/submission.js';
+import type {GameIdentity} from '#lib/game/identity.js';
 import type {Move} from './commit-reveal';
 
 /**

@@ -1,19 +1,19 @@
 import {createPublicClient, custom} from 'viem';
-import type {DeploymentsStore} from '$lib/deployments-store';
-import type {EIP1193ProviderLike} from '$lib/embedded';
-import {advancePermitted} from '$lib/game/core/advance';
-import {playedSeatSecret} from '$lib/game/core/secret';
-import {createCycleReader} from '$lib/game/core/commit-reveal/cycle';
-import {chunkDueNext} from '$lib/game/core/commit-reveal/chain';
-import type {ChessConfig} from '$lib/chess/config';
-import {bondFor, buildMoveChain, deploymentAt} from '$lib/chess/commit-reveal';
-import {ARMY_STATUS, armyViewOf, type ArmyView} from '$lib/chess/armies';
+import type {DeploymentsStore} from '#lib/deployments-store.js';
+import type {EIP1193ProviderLike} from '#lib/embedded/index.js';
+import {advancePermitted} from '#lib/game/core/advance.js';
+import {playedSeatSecret} from '#lib/game/core/secret.js';
+import {createCycleReader} from '#lib/game/core/commit-reveal/cycle.js';
+import {chunkDueNext} from '#lib/game/core/commit-reveal/chain.js';
+import type {ChessConfig} from '#lib/chess/config.js';
+import {bondFor, buildMoveChain, deploymentAt} from '#lib/chess/commit-reveal.js';
+import {ARMY_STATUS, armyViewOf, type ArmyView} from '#lib/chess/armies.js';
 import {
 	countStillToDeploy,
 	firstArmyOf,
 	withAwaitedDeployments,
-} from '$lib/chess/awaited-deployments';
-import {spawnPointForSeat} from '$lib/offline-players';
+} from '#lib/chess/awaited-deployments.js';
+import {spawnPointForSeat} from '#lib/offline-players.js';
 
 /**
  * THE OPENING OF A FRESH OFFLINE WORLD: every seat, the people at this device
@@ -26,7 +26,7 @@ import {spawnPointForSeat} from '$lib/offline-players';
  * starts the way a table does. Online, deployment stays hidden and chosen.
  *
  * HOW, AND WHY ONLY THE HUMANS ARE DEPLOYED HERE. The machine seats keep
- * deploying through their own loop (`$lib/offline-players`), which rebuilds a
+ * deploying through their own loop (`#lib/offline-players.js`), which rebuilds a
  * seat's deployment from `spawnPointForSeat(seat, open)` and its derived
  * secret at commit AND at reveal: that is a WIRE, so a boot that placed a
  * machine seat itself would leave a commitment the loop replaces or cannot

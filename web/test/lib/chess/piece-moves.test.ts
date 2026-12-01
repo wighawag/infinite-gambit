@@ -7,13 +7,13 @@ import {
 	maxPieceMovesOf,
 	readMaxPieceMoves,
 	wholeMoveRoute,
-} from '$lib/chess/piece-moves';
-import {chessLobby} from '$lib/chess/table';
+} from '#lib/chess/piece-moves.js';
+import {chessLobby} from '#lib/chess/table.js';
 import {
 	NO_GAME_OPTIONS,
 	defaultOptionValues,
 	encodeTableOptions,
-} from '$lib/game/lobby/table';
+} from '#lib/game/lobby/table.js';
 
 /**
  * A TABLE CHOOSES ITS PIECE-MOVES (`docs/adr/0016`): one bit of the table's

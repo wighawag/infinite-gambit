@@ -1,24 +1,24 @@
 import {describe, it, expect, beforeAll, afterAll} from 'vitest';
 import type {Abi} from 'viem';
 import {createNode} from 'webevm';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
-import {OFFLINE_DEPLOYMENT} from '$lib/offline';
+import {OFFLINE_DEPLOYMENT} from '#lib/offline.js';
 import {
 	createBytecodeSandbox,
 	type BytecodeSandbox,
-} from '$lib/game/simulation';
-import {seededRandom} from '$lib/game/core/strategy';
-import {ARMY_STATUS, type ArmyView} from '$lib/chess/armies';
-import {PIECE_KIND, type Piece, type PieceKind} from '$lib/chess/board';
-import {squareAt} from '$lib/chess/squares';
+} from '#lib/game/simulation/index.js';
+import {seededRandom} from '#lib/game/core/strategy.js';
+import {ARMY_STATUS, type ArmyView} from '#lib/chess/armies.js';
+import {PIECE_KIND, type Piece, type PieceKind} from '#lib/chess/board.js';
+import {squareAt} from '#lib/chess/squares.js';
 import {
 	GREEDY_LEVEL,
 	captureValue,
 	chooseGreedyMove,
 	createChessStrategy,
 	type Candidate,
-} from '$lib/chess/strategy';
+} from '#lib/chess/strategy.js';
 
 /**
  * THE GREEDY SEAT'S CHOICE: up to the cap of piece-moves by different pieces,

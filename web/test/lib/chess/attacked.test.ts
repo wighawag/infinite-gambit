@@ -5,13 +5,13 @@ import {
 	attackersOf,
 	createAttackedSquares,
 	withAttacked,
-} from '$lib/chess/attacked';
-import {PIECE_KIND, type BoardState, type Piece} from '$lib/chess/board';
-import {ARMY_STATUS, type ArmyView} from '$lib/chess/armies';
-import {squareAt} from '$lib/chess/squares';
-import {mergeBoardView, type LocalPlan} from '$lib/chess/view';
-import {noOutcomes} from '$lib/chess/outcomes';
-import type {OnchainStateValue} from '$lib/game/core/seams';
+} from '#lib/chess/attacked.js';
+import {PIECE_KIND, type BoardState, type Piece} from '#lib/chess/board.js';
+import {ARMY_STATUS, type ArmyView} from '#lib/chess/armies.js';
+import {squareAt} from '#lib/chess/squares.js';
+import {mergeBoardView, type LocalPlan} from '#lib/chess/view.js';
+import {noOutcomes} from '#lib/chess/outcomes.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
 
 /**
  * THE ATTACKED SQUARES (story 21): the union of the contract's `legalMoves`

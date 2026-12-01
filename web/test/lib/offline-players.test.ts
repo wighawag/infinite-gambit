@@ -1,5 +1,5 @@
 import {describe, it, expect, afterEach} from 'vitest';
-import {advancePermitted} from '$lib/game/core/advance';
+import {advancePermitted} from '#lib/game/core/advance.js';
 import {
 	createPublicClient,
 	createWalletClient,
@@ -9,7 +9,7 @@ import {
 } from 'viem';
 import {privateKeyToAccount} from 'viem/accounts';
 import {createNode} from 'webevm';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 import {
 	OFFLINE_DEPLOYMENT,
@@ -17,26 +17,26 @@ import {
 	playedByTheWorld,
 	playedSeatDecider,
 	stakeForOfflinePlayer,
-} from '$lib/offline';
+} from '#lib/offline.js';
 import {
 	SEATS_BY_DEFAULT,
 	seatsPlayedByTheWorld,
 	tableOf,
-} from '$lib/game/lobby/seats';
-import {resolveChessConfig} from '$lib/chess/config';
-import {buildMoveChain, deploymentAt} from '$lib/chess/commit-reveal';
-import {ARMY_STATUS, armyViewOf} from '$lib/chess/armies';
-import {createOfflinePlayers, spawnPointForSeat} from '$lib/offline-players';
+} from '#lib/game/lobby/seats.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import {buildMoveChain, deploymentAt} from '#lib/chess/commit-reveal.js';
+import {ARMY_STATUS, armyViewOf} from '#lib/chess/armies.js';
+import {createOfflinePlayers, spawnPointForSeat} from '#lib/offline-players.js';
 import {readable} from 'svelte/store';
-import {lobby as gameLobby} from '$lib/context/index';
-import {TABLE_SEATS} from '$lib/game/lobby/lobby';
+import {lobby as gameLobby} from '#lib/context/index.js';
+import {TABLE_SEATS} from '#lib/game/lobby/lobby.js';
 import {
 	openOfflineTable,
 	startOfflineTableOnce,
-} from '$lib/game/lobby/offline-table';
-import {NO_GAME_OPTIONS} from '$lib/game/lobby/table';
-import {stakeForEveryoneAtTheTable} from '$lib/offline';
-import type {DeploymentsStore} from '$lib/deployments-store';
+} from '#lib/game/lobby/offline-table.js';
+import {NO_GAME_OPTIONS} from '#lib/game/lobby/table.js';
+import {stakeForEveryoneAtTheTable} from '#lib/offline.js';
+import type {DeploymentsStore} from '#lib/deployments-store.js';
 
 /**
  * THE OTHER PLAYERS, DRIVEN AGAINST A REAL CHAIN.
@@ -286,7 +286,7 @@ describe('the other players in the offline world', () => {
 		await t.players.tick();
 		// Both seats are members now, committed this cycle; the person is not
 		// one until they deploy, which the world's advance waits for
-		// (`$lib/chess/awaited-deployments`).
+		// (`#lib/chess/awaited-deployments.js`).
 		const attendance = await t.read<Attendance>('getAttendance');
 		expect(attendance.waitedFor).toBe(2n);
 		expect(attendance.committed).toBe(2n);

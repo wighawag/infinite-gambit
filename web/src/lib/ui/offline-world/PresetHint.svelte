@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * THE DEMO HINT: which piece to move where, for the person recording a demo
-	 * preset (`$lib/offline-presets`). Rendered only in a preset world, never in
+	 * preset (`#lib/offline-presets.js`). Rendered only in a preset world, never in
 	 * normal play. It floats over the board, and it hides with one key (H) or its
 	 * own button, so it can be out of the shot while recording; the same key
 	 * brings it back. "Restart preset" is the button pressed after a failed take.
@@ -9,8 +9,8 @@
 	 * Only presentation and its own open/closed state live here: the preset, the
 	 * restart and where "leave" goes are handed in.
 	 */
-	import {Button} from '$lib/shadcn/ui/button';
-	import type {OfflinePreset} from '$lib/offline-presets';
+	import {Button} from '#lib/shadcn/ui/button/index.js';
+	import type {OfflinePreset} from '#lib/offline-presets.js';
 
 	let {
 		preset,

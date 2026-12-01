@@ -12,7 +12,7 @@
  * withheld. The open spawn points and the registry are the start-of-cycle
  * answers for the same reason. The latest board is shown as it is.
  */
-import type {HoldResolvingCycle} from '$lib/game/core/handover';
+import type {HoldResolvingCycle} from '#lib/game/core/handover.js';
 import type {BoardState} from './board';
 
 export type HeldBoardState = BoardState & {cycleNumber: number};

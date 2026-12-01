@@ -1,6 +1,6 @@
-import {squareAt} from '$lib/chess/squares';
-import type {Move} from '$lib/chess/commit-reveal';
-import {tableOf, type Table} from '$lib/game/lobby/seats';
+import {squareAt} from '#lib/chess/squares.js';
+import type {Move} from '#lib/chess/commit-reveal.js';
+import {tableOf, type Table} from '#lib/game/lobby/seats.js';
 
 /**
  * OFFLINE DEMO PRESETS: named starting positions for the offline world, so a
@@ -11,7 +11,7 @@ import {tableOf, type Table} from '$lib/game/lobby/seats';
  * A PRESET IS DATA, and every piece of it is reached by LEGAL PLAY. The world
  * deploys the armies on the spawn points named here and plays the setup cycles
  * through the real contract, with the same calls a player makes
- * (`$lib/offline-preset-setup`): no cheat setter, no storage write, no demo
+ * (`#lib/offline-preset-setup.js`): no cheat setter, no storage write, no demo
  * contract (`docs/adr/0007-rules-live-only-in-the-contract.md`). If a position
  * could not be reached by legal play the setup reverts, and the position is
  * what changes, never the rules.

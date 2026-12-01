@@ -7,7 +7,7 @@
  * own reserve IS its stake, never withdrawn directly, and the registry reports
  * it (`./armies.ts`).
  *
- * The store is the base's (`$lib/game/core/commit-reveal/reserve`), keyed by
+ * The store is the base's (`#lib/game/core/commit-reveal/reserve.js`), keyed by
  * the account widened to the contract's `uint256`, the same id `StakeSale`
  * credits.
  */
@@ -16,7 +16,7 @@ import {
 	createReserve as createBaseReserve,
 	type ReserveDeps,
 	type ReserveStore,
-} from '$lib/game/core/commit-reveal/reserve';
+} from '#lib/game/core/commit-reveal/reserve.js';
 import type {ChessConfig} from './config';
 import {gameContract} from './commit-reveal';
 
@@ -24,7 +24,7 @@ export type {
 	ReserveDeps,
 	ReserveState,
 	ReserveStore,
-} from '$lib/game/core/commit-reveal/reserve';
+} from '#lib/game/core/commit-reveal/reserve.js';
 
 /** The id an account's reserve is kept under: its address, widened. */
 export function accountId(account: `0x${string}`): bigint {

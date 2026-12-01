@@ -1,34 +1,34 @@
 import {describe, it, expect, afterEach} from 'vitest';
 import {get, writable} from 'svelte/store';
 import {createNode} from 'webevm';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 import {
 	OFFLINE_DEPLOYMENT,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '$lib/offline';
-import {createBytecodeSandbox} from '$lib/game/simulation';
-import {createPlanning} from '$lib/chess/planning';
-import {readMaxPieceMoves, type WholeMoveCall} from '$lib/chess/piece-moves';
+} from '#lib/offline.js';
+import {createBytecodeSandbox} from '#lib/game/simulation/index.js';
+import {createPlanning} from '#lib/chess/planning.js';
+import {readMaxPieceMoves, type WholeMoveCall} from '#lib/chess/piece-moves.js';
 import {
 	buildMoveChain,
 	deploymentAt,
 	type Move,
-} from '$lib/chess/commit-reveal';
+} from '#lib/chess/commit-reveal.js';
 import {
 	PIECE_KIND,
 	pieceOf,
 	type BoardState,
 	type Piece,
-} from '$lib/chess/board';
-import {positionOf, squareAt} from '$lib/chess/squares';
-import {resolveChessConfig} from '$lib/chess/config';
-import type {OnchainStateValue} from '$lib/game/core/seams';
-import type {SubmissionState, SubmissionStore} from '$lib/game/core/submission';
-import type {GameIdentity} from '$lib/game/identity';
-import type {LocalPlan} from '$lib/chess/view';
-import {noOutcomes} from '$lib/chess/outcomes';
+} from '#lib/chess/board.js';
+import {positionOf, squareAt} from '#lib/chess/squares.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import type {OnchainStateValue} from '#lib/game/core/seams.js';
+import type {SubmissionState, SubmissionStore} from '#lib/game/core/submission.js';
+import type {GameIdentity} from '#lib/game/identity.js';
+import type {LocalPlan} from '#lib/chess/view.js';
+import {noOutcomes} from '#lib/chess/outcomes.js';
 
 /**
  * A MOVE, END TO END, on this game's own offline world: the legal destinations

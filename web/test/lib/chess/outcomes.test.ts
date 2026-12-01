@@ -6,11 +6,11 @@ import {
 	noOutcomes,
 	outcomeOf,
 	type SquareOutcome,
-} from '$lib/chess/outcomes';
-import {createBoardReader, PIECE_KIND, type BoardState} from '$lib/chess/board';
-import {mergeBoardView} from '$lib/chess/view';
-import {describeLastCycle} from '$lib/chess/ui/hud';
-import {positionOf, squareAt, zonesInRect} from '$lib/chess/squares';
+} from '#lib/chess/outcomes.js';
+import {createBoardReader, PIECE_KIND, type BoardState} from '#lib/chess/board.js';
+import {mergeBoardView} from '#lib/chess/view.js';
+import {describeLastCycle} from '#lib/chess/ui/hud.js';
+import {positionOf, squareAt, zonesInRect} from '#lib/chess/squares.js';
 
 /**
  * WHAT THE LAST CYCLE DID, on the client: the contract's `getOutcomes` answer

@@ -20,7 +20,7 @@ The Devcon wooden board, ported from `spikes/pixi-wood-board/` (see its `HANDOFF
 
 Choices that are not obvious from the code:
 
-- **No exit rule here.** Which squares are exits is `$lib/chess/exits.ts`'s, mirroring the contract; `exitBlocks` only groups them. The spike's own 2 x 2 formula (offsets half - 1 and half) disagrees with ADR 0015 (half and half + 1) and is not ported.
+- **No exit rule here.** Which squares are exits is `#lib/chess/exits.js`'s, mirroring the contract; `exitBlocks` only groups them. The spike's own 2 x 2 formula (offsets half - 1 and half) disagrees with ADR 0015 (half and half + 1) and is not ported.
 - **The inlay is baked on a 2d canvas**, not with pixi masks and `renderer.generateTexture` as in the spike: the host gives a renderer only its world `Container`, not pixi's `Renderer`. It is baked per top-left colour because at an odd spacing the colour alternates from exit to exit.
 - **A stone is the king's silhouette in stone, keeping the band of the army it was**, since it still holds that army's stake (ADR 0014). A frozen army is in ice.
 - **Every attacked square gets a faint red wash**, as on the canvas board, and **a red border marks the ones that matter**: under the player's own pieces, around the player's kings, on the selection's destinations and on the planned targets; all of them while the player has no king on the board.
@@ -28,4 +28,4 @@ Choices that are not obvious from the code:
 - **Animations decide nothing either.** `transitions.ts` only compares two contract answers. Pieces have no identity on chain, so a move is a GUESS (nearest piece of the same army, same kind first): a wrong guess draws the wrong piece sliding and changes nothing anyone may do. A change is read as play only right after the board's cycle advances, because pieces also come and go as the camera pans; an army leaving the registry's kings is always real.
 - Not ported from the spike: its `PieceLayer`, camera and harness (the reconciler and the host own those), and its fake move generator (moves come from the contract, ADR 0007).
 
-Every texture made here sets `scaleMode: 'linear'`, because `$lib/game/render/pixi/assets.ts` makes `nearest` the global default. The board has no flat low-zoom fallback: the camera's `minScale` (`$lib/chess/config.ts`, 18px a square) is what keeps the wooden square pool bounded.
+Every texture made here sets `scaleMode: 'linear'`, because `#lib/game/render/pixi/assets.js` makes `nearest` the global default. The board has no flat low-zoom fallback: the camera's `minScale` (`#lib/chess/config.js`, 18px a square) is what keeps the wooden square pool bounded.

@@ -1,19 +1,19 @@
 import {createPublicClient, custom, encodePacked, keccak256} from 'viem';
-import type {DeploymentsStore} from '$lib/deployments-store';
-import type {EIP1193ProviderLike} from '$lib/embedded';
-import {createCycleReader} from '$lib/game/core/commit-reveal/cycle';
-import type {ChessConfig} from '$lib/chess/config';
+import type {DeploymentsStore} from '#lib/deployments-store.js';
+import type {EIP1193ProviderLike} from '#lib/embedded/index.js';
+import {createCycleReader} from '#lib/game/core/commit-reveal/cycle.js';
+import type {ChessConfig} from '#lib/chess/config.js';
 import {
 	bondFor,
 	buildMoveChain,
 	deploymentAt,
 	type Move,
-} from '$lib/chess/commit-reveal';
-import {ARMY_STATUS, armyViewOf} from '$lib/chess/armies';
-import {firstArmyOf} from '$lib/chess/awaited-deployments';
+} from '#lib/chess/commit-reveal.js';
+import {ARMY_STATUS, armyViewOf} from '#lib/chess/armies.js';
+import {firstArmyOf} from '#lib/chess/awaited-deployments.js';
 
 /**
- * PLAY A PRESET'S SETUP THROUGH THE REAL CONTRACT (`$lib/offline-presets`):
+ * PLAY A PRESET'S SETUP THROUGH THE REAL CONTRACT (`#lib/offline-presets.js`):
  * deploy every army on its spawn point in one cycle, then play each setup
  * cycle, every army committing (its moves, or a pass), the cycle advanced,
  * every commitment revealed and the cycle advanced again. The same calls a
@@ -21,7 +21,7 @@ import {firstArmyOf} from '$lib/chess/awaited-deployments';
  * reverts here rather than appearing on the board.
  *
  * ON A FRESH WORLD ONLY, AND FINISHED BEFORE THE BOARD SHOWS. A preset world
- * is never persisted (`$lib/offline`), so there is no restore to finish and no
+ * is never persisted (`#lib/offline.js`), so there is no restore to finish and no
  * secret to keep: each commitment's secret is derived here and forgotten once
  * its reveal is mined. Nothing of the setup is left in flight: every
  * commitment it made is opened, so the first cycle the people see is a clean

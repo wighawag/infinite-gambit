@@ -4,24 +4,24 @@
  *
  * The framework's submission decides WHEN these are called and keeps the secret
  * between the two; the translation into the base's calls is the framework's
- * too (`$lib/game/core/commit-reveal/`). What is left here is this game's part:
+ * too (`#lib/game/core/commit-reveal/`). What is left here is this game's part:
  * what a move is to the contract, which contract, and what to bond.
  */
 import {get} from 'svelte/store';
-import type {TypedDeployments} from '$lib/core/connection/types';
-import type {CommitRevealAdapter} from '$lib/game/core/seams';
+import type {TypedDeployments} from '#lib/core/connection/types.js';
+import type {CommitRevealAdapter} from '#lib/game/core/seams.js';
 import {
 	buildChainedCommitment,
 	buildCommitmentChain,
 	type CommitmentChunk,
-} from '$lib/game/core/commit-reveal/chain';
+} from '#lib/game/core/commit-reveal/chain.js';
 import type {
 	ActionEncoding,
 	CommitRevealContract,
-} from '$lib/game/core/commit-reveal/contract';
-import {createCommitRevealContractAdapter} from '$lib/game/core/commit-reveal/adapter';
-import type {MoveDeps} from '$lib/game/core/commit-reveal/send';
-import {onchainIdentity, type GameIdentity} from '$lib/game/identity';
+} from '#lib/game/core/commit-reveal/contract.js';
+import {createCommitRevealContractAdapter} from '#lib/game/core/commit-reveal/adapter.js';
+import type {MoveDeps} from '#lib/game/core/commit-reveal/send.js';
+import {onchainIdentity, type GameIdentity} from '#lib/game/identity.js';
 import type {ChessConfig} from './config';
 
 /**
@@ -129,7 +129,7 @@ export type CommitRevealDeps = MoveDeps;
 export function createChessCommitReveal(params: {
 	deps: CommitRevealDeps;
 	config: ChessConfig;
-	/** See `beforeCommit` in `$lib/game/core/commit-reveal/adapter`. */
+	/** See `beforeCommit` in `#lib/game/core/commit-reveal/adapter.js`. */
 	beforeCommit?: () => Promise<void>;
 	/** See {@link refusingIllegalMoves}. */
 	refuse?: (actions: readonly Move[]) => Promise<string | undefined>;

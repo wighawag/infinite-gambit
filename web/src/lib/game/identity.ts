@@ -32,7 +32,7 @@
  * IN CHESS THEY ARE DIFFERENT VALUES OF DIFFERENT TYPES. Who plays is an ARMY
  * (`CONTEXT.md`): a `uint256` id, `nonce << 160 | owner`, owned by the account
  * and acted for by its signer. An account may own several armies; the client
- * plays one at a time, chosen by `$lib/chess/armies.ts`. The template kept
+ * plays one at a time, chosen by `#lib/chess/armies.js`. The template kept
  * the two names apart while their values agreed, which is what made this a
  * change of one alias rather than of every call site.
  */
@@ -103,7 +103,7 @@ export type ActiveIdentityStore = Readable<GameIdentity | undefined>;
  * THE IDENTITY PROVIDER IS THE GAME'S. This game CHOOSES: an account may own
  * several armies, and before its first deployment it owns none, so the
  * identity is the account's NEXT army (the one its deployment will create).
- * See `createArmies` in `$lib/chess/armies.ts`, which satisfies
+ * See `createArmies` in `#lib/chess/armies.js`, which satisfies
  * {@link ActiveIdentityStore} with a store that reads the account's armies
  * off the chain.
  */

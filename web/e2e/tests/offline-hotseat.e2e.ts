@@ -16,7 +16,7 @@ import {
  * is mounted while the device changes hands); the second person is shown
  * nothing of the first person's plan (an empty submission, no planned spawn
  * point, no ghost of the first person's army); every seat, both people's
- * included, starts deployed before the board first shows (`$lib/offline-boot`);
+ * included, starts deployed before the board first shows (`#lib/offline-boot.js`);
  * the people's turns are revealed by the world's own revealer key rather than
  * by either person's; and a reload in the middle of a commit phase
  * lands on the handover for the right person, never on a plan, and the turn
@@ -152,7 +152,7 @@ describe('Hotseat in the offline world', () => {
 		await chooseTheWorld(page);
 		await page.getByTestId('seats-3').click();
 		// A GAME WHOSE WORLD HAS NO HOTSEAT offers no choice of people (its
-		// `$lib/offline` exports no `LOCAL_HUMANS_AT_MOST`), and this file arrives
+		// `#lib/offline.js` exports no `LOCAL_HUMANS_AT_MOST`), and this file arrives
 		// in it unchanged: it says so rather than failing.
 		test.skip(
 			(await page.getByTestId('humans-2').count()) === 0,
@@ -162,7 +162,7 @@ describe('Hotseat in the offline world', () => {
 		await expect(page.getByText('Player 2', {exact: true})).toBeVisible();
 		await page.getByTestId('sit-down').click();
 
-		// A FRESH WORLD STARTS WITH EVERY SEAT DEPLOYED (`$lib/offline-boot`):
+		// A FRESH WORLD STARTS WITH EVERY SEAT DEPLOYED (`#lib/offline-boot.js`):
 		// Player 1 takes the device and both people's armies, and the seat the
 		// world plays, already stand on the board, so nobody is offered the
 		// deploy controls.

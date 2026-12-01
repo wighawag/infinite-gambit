@@ -1,14 +1,14 @@
 import {describe, it, expect, afterEach} from 'vitest';
 import {bytesToHex} from 'viem';
 import {mnemonicToAccount} from 'viem/accounts';
-import {createEmbeddedWorld, type EmbeddedWorld} from '$lib/embedded';
+import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
 import {
 	OFFLINE_DEPLOYMENT,
 	PRESET_DEPLOYMENT_DATA,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '$lib/offline';
+} from '#lib/offline.js';
 import {
 	OFFLINE_PRESETS,
 	PRESET_MNEMONIC,
@@ -18,12 +18,12 @@ import {
 	seatOwners,
 	type OfflinePreset,
 	type PresetTurn,
-} from '$lib/offline-presets';
-import {playPresetSetup} from '$lib/offline-preset-setup';
-import {createPlayedKeys} from '$lib/game/core/played';
-import {resolveChessConfig} from '$lib/chess/config';
-import {ARMY_STATUS, armyViewOf} from '$lib/chess/armies';
-import {squareAt, positionOf} from '$lib/chess/squares';
+} from '#lib/offline-presets.js';
+import {playPresetSetup} from '#lib/offline-preset-setup.js';
+import {createPlayedKeys} from '#lib/game/core/played.js';
+import {resolveChessConfig} from '#lib/chess/config.js';
+import {ARMY_STATUS, armyViewOf} from '#lib/chess/armies.js';
+import {squareAt, positionOf} from '#lib/chess/squares.js';
 
 /**
  * THE DEMO PRESETS, PLAYED AGAINST A REAL CHAIN in node (the `server`

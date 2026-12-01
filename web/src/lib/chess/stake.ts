@@ -5,7 +5,7 @@
  * the HUD model and the play route can describe the stake without the store
  * carrying UI copy.
  */
-import {formatBalance} from '$lib/core/utils/format/balance';
+import {formatBalance} from '#lib/core/utils/format/balance.js';
 
 export const STAKE = {
 	/** An amount of the stake, as a player reads it. */

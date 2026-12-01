@@ -20,7 +20,7 @@ import {
  *
  * PORTED TO CHESS here (the template's reads cells and plays a placement):
  * every seat stands on the board from the first cycle shown
- * (`$lib/offline-boot`), so the cycle numbers are read off the chain rather
+ * (`#lib/offline-boot.js`), so the cycle numbers are read off the chain rather
  * than assumed, a seat's stored turn is its piece-moves (an empty one is a
  * pass, also a decision), and the person's turn is a Pass.
  */
@@ -102,7 +102,7 @@ async function committedIn(
 
 /**
  * The world's first two seats' addresses: the well-known list from index 2
- * (`$lib/game/lobby/seats`), the same on every branch whatever an identity is.
+ * (`#lib/game/lobby/seats.js`), the same on every branch whatever an identity is.
  */
 const WORLD_SEATS = [2, 3].map(
 	(addressIndex) =>
@@ -184,7 +184,7 @@ describe('AI seats in the offline world', () => {
 		});
 		await chooseTheWorld(page);
 		await page.getByTestId('seats-3').click();
-		// A GAME WHOSE WORLD OFFERS NO LEVELS (its `$lib/offline` exports no
+		// A GAME WHOSE WORLD OFFERS NO LEVELS (its `#lib/offline.js` exports no
 		// `AI_LEVELS`) shows no choice, and this file arrives in it unchanged.
 		test.skip(
 			(await page.getByTestId('level-0-greedy').count()) === 0,

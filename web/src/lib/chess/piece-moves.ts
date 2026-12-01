@@ -16,7 +16,7 @@
  * table's options itself. Decoding the bit here ({@link maxPieceMovesOf}) is
  * only for saying, in the table list, which a table plays.
  */
-import {NO_GAME_OPTIONS} from '$lib/game/lobby/table';
+import {NO_GAME_OPTIONS} from '#lib/game/lobby/table.js';
 import type {Piece} from './board';
 import type {Move} from './commit-reveal';
 

@@ -19,7 +19,7 @@
  * from the layout and a world's own), and a world's seats mean nothing on any
  * other chain. A world's chain id is minted for it.
  */
-import type {Attendance} from '$lib/game/core/advance';
+import type {Attendance} from '#lib/game/core/advance.js';
 
 const awaited = new Map<number, readonly `0x${string}`[]>();
 

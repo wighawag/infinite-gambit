@@ -1,13 +1,13 @@
 import {describe, expect, it} from 'vitest';
-import {ARMY_STATUS} from '$lib/chess/armies';
-import {squareAt} from '$lib/chess/squares';
+import {ARMY_STATUS} from '#lib/chess/armies.js';
+import {squareAt} from '#lib/chess/squares.js';
 import {
 	ARMY_PALETTE,
 	NEAR_SPAWN,
 	YOUR_COLOUR,
 	armyColour,
 	armyColoursOf,
-} from '$lib/chess/render/style';
+} from '#lib/chess/render/style.js';
 
 const army = (id: bigint, x: number, y: number) => ({
 	id,
