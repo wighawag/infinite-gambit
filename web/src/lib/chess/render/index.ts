@@ -8,11 +8,9 @@
  * - `pixi`: the wooden board (`./pixi/`, see its README) on the template's
  *   pixi host. Not the default yet: making it so is `chess-pixi-switch`.
  *
- * Read from `$env/dynamic/public`, as `../context.ts` reads its env, and only
- * when a function below is called: `test/lib/context/fatal.test.ts` (upstream,
- * kept identical) mocks `$env/static/public` with a fixed list of keys, so a
- * static import of a new key fails it. With adapter-static the value is the
- * one in the environment at build (prerender) time. The pixi side
+ * Declared in `./index.env.ts` and read through `#lib/kit/env.js`, only when a
+ * function below is called. With adapter-static the value is the one in the
+ * environment at build (prerender) time. The pixi side
  * is only ever reached through dynamic imports (`loadCanvasComponent` and
  * `lazyRenderer`), so a canvas build does not carry pixi.js in its main bundle,
  * and a pixi build loads it only on the play page. Both hosts take the same props, so
@@ -20,7 +18,7 @@
  * (`web/test/render-host-boundary.test.ts` checks the first host named below,
  * `web/test/lib/chess/render/choice.test.ts` checks that both match).
  */
-import {env} from '$env/dynamic/public';
+import {PUBLIC_RENDERER} from '#lib/kit/env.js';
 import type {Container} from 'pixi.js';
 import type {GameRenderer} from '#lib/game/core/seams.js';
 import type {ViewStateStore} from '#lib/view/index.js';
@@ -31,7 +29,7 @@ import {rendererChoice} from './choice';
 import {lazyRenderer} from './lazy';
 
 /** Which renderer `PUBLIC_RENDERER` names (`./choice.ts`). */
-export const renderer = () => rendererChoice(env.PUBLIC_RENDERER);
+export const renderer = () => rendererChoice(PUBLIC_RENDERER);
 
 /**
  * What the mounted surface hands the renderer, named once so no other module

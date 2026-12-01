@@ -10,11 +10,15 @@
  * starts IO, which belongs to `start()`.
  */
 import {derived, get, writable, type Readable} from 'svelte/store';
-import {env} from '$env/dynamic/public';
+import {PUBLIC_FUZD_URI} from '#lib/kit/env.js';
 import type {CoreServices} from '#lib/context/core.js';
 import type {SignerGrant} from '#lib/ui/delegation/grant.js';
 import type {ChainTimeStore} from '#lib/game/core/chain-time.js';
-import type {CycleInfoStore, ThreePhase, TwoPhase} from '#lib/game/core/cycle.js';
+import type {
+	CycleInfoStore,
+	ThreePhase,
+	TwoPhase,
+} from '#lib/game/core/cycle.js';
 import type {SubmissionStore} from '#lib/game/core/submission.js';
 import type {CycleAdvanceStore} from '#lib/game/core/advance.js';
 import type {ActiveIdentityStore, GameIdentity} from '#lib/game/identity.js';
@@ -358,7 +362,7 @@ export function createGameContext(core: CoreServices): GameContext {
 	// opens and this browser falls back at half of it; without it, it reveals
 	// at once.
 	const fuzd = fuzdSettings({
-		uri: env.PUBLIC_FUZD_URI,
+		uri: PUBLIC_FUZD_URI,
 		chain: deployments.chain,
 		embedded: isEmbeddedChainId(deployments.chain.id),
 	});
