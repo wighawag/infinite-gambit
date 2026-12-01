@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {decodeFunctionResult, encodeFunctionData, type Abi} from 'viem';
-import deployments from '#lib/deployments';
+import deployments from '#lib/deployments.js';
 import {chessLobby} from '#lib/chess/table.js';
 import type {TypedDeployments} from '#lib/deployments-store.js';
 
