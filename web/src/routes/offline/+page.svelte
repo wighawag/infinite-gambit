@@ -54,7 +54,10 @@
 	} from '#lib/offline.js';
 	import {OFFLINE_PRESETS, presetById} from '#lib/offline-presets.js';
 	import PresetHint from '#lib/ui/offline-world/PresetHint.svelte';
-	import {FEWEST_TABLE_CYCLES, MOST_TABLE_CYCLES} from '#lib/game/lobby/table.js';
+	import {
+		FEWEST_TABLE_CYCLES,
+		MOST_TABLE_CYCLES,
+	} from '#lib/game/lobby/table.js';
 	import TableOptionFields from '#lib/game/lobby/ui/TableOptionFields.svelte';
 	import {
 		THE_KEY_THIS_BROWSER_PLAYS_WITH,

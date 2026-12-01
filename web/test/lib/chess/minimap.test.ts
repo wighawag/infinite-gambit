@@ -1,6 +1,10 @@
 import {describe, it, expect} from 'vitest';
 import {ARMY_STATUS} from '#lib/chess/armies.js';
-import {minimapOf, minimapPoint, MAX_MINIMAP_EXITS} from '#lib/chess/minimap.js';
+import {
+	minimapOf,
+	minimapPoint,
+	MAX_MINIMAP_EXITS,
+} from '#lib/chess/minimap.js';
 import {squareAt} from '#lib/chess/squares.js';
 
 /**

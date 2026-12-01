@@ -25,7 +25,10 @@ import {
 import {positionOf, squareAt} from '#lib/chess/squares.js';
 import {resolveChessConfig} from '#lib/chess/config.js';
 import type {OnchainStateValue} from '#lib/game/core/seams.js';
-import type {SubmissionState, SubmissionStore} from '#lib/game/core/submission.js';
+import type {
+	SubmissionState,
+	SubmissionStore,
+} from '#lib/game/core/submission.js';
 import type {GameIdentity} from '#lib/game/identity.js';
 import type {LocalPlan} from '#lib/chess/view.js';
 import {noOutcomes} from '#lib/chess/outcomes.js';

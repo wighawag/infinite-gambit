@@ -22,7 +22,10 @@ import {holdPlanUntilBoardReleases} from '#lib/chess/display-plan.js';
 import {mergeBoardView, type LocalPlan} from '#lib/chess/view.js';
 import {describeMoving} from '#lib/chess/ui/hud.js';
 import {ARMY_STATUS} from '#lib/chess/armies.js';
-import type {SubmissionState, SubmissionStore} from '#lib/game/core/submission.js';
+import type {
+	SubmissionState,
+	SubmissionStore,
+} from '#lib/game/core/submission.js';
 import type {GameIdentity} from '#lib/game/identity.js';
 import type {OnchainStateValue} from '#lib/game/core/seams.js';
 import {noOutcomes} from '#lib/chess/outcomes.js';

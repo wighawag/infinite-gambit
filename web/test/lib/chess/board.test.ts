@@ -5,7 +5,11 @@ import {
 	positionOf,
 	zonesInRect,
 } from '#lib/chess/squares.js';
-import {createBoardReader, PIECE_KIND, type BoardState} from '#lib/chess/board.js';
+import {
+	createBoardReader,
+	PIECE_KIND,
+	type BoardState,
+} from '#lib/chess/board.js';
 import {mergeBoardView} from '#lib/chess/view.js';
 import {MOVE_STORAGE} from '#lib/chess/storage.js';
 import {bondFor, deploymentAt, spawnPointOf} from '#lib/chess/commit-reveal.js';
