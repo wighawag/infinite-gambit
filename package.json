@@ -12,7 +12,7 @@
     "infinite-gambit-contracts": "workspace:*",
     "dorfl": "0.15.1",
     "expand-vars": "^0.1.0",
-    "ldenv": "^0.7.0",
+    "ldenv": "^0.8.1",
     "localup": "^0.1.0",
     "pinnace": "0.18.0",
     "set-defaults": "^0.0.5",
