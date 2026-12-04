@@ -5,14 +5,17 @@
   "private": true,
   "type": "module",
   "lan": {
-    "pnpmDepsHash": "sha256-u4PyjH/u09WTRA5IxCeR7hte2VmVPTUaWg4THKtUoOY="
+    "pnpmDepsHash": "sha256-Y2boarSzHk6KtuQwtS8upykAVGrDNu6IG4EVJhpGahU="
   },
-  "packageManager": "pnpm@10.28.1",
+  "packageManager": "pnpm@11.29.0",
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
     "infinite-gambit-contracts": "workspace:*",
     "dorfl": "0.15.1",
     "expand-vars": "^0.1.0",
-    "ldenv": "^0.8.1",
+    "ldenv": "^0.10.0",
     "localup": "^0.1.1",
     "localup-ethereum": "^0.1.0",
     "pinnace": "0.18.0",
@@ -55,6 +58,9 @@
     "fuzd:dev": "pnpm --filter ./helper-services/fuzd dev",
     "---------------------- DEPLOY ----------------------": "",
     "test": "pnpm contracts:test",
+    "verify": "pnpm --filter ./web check && pnpm --filter ./web test:unit && pnpm --filter ./contracts typescript && pnpm test",
+    "-- 'verify' is what a green tree means, and .github/workflows/test.yml --": "",
+    "-- runs it, with format:check, on every push and pull request ----------": "",
     "build": "ldrun --git -d localhost pnpm contracts:build @@MODE ~~ pnpm web:build @@MODE @@",
     "serve": "pnpm run --filter ./web serve",
     "---------------------- WEB USING EXISTING DEPLOYMENT ----------------------": "",
