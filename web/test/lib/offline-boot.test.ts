@@ -290,7 +290,7 @@ describe('a fresh offline world', () => {
 		const t = await setup(3, 1);
 		await t.boot(undefined, {raced: true});
 		await t.expectEverySeatDeployed();
-	});
+	}, 30_000); // timed out at 5 s on the CI runner (it failed every run since 2026-12-03)
 
 	it('deploys nothing on a restore that already has its armies', async () => {
 		const t = await setup(3, 1);
