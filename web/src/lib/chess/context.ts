@@ -46,9 +46,9 @@ import {
 	createFuzdScheduler,
 	createScheduledReveal,
 	fuzdSettings,
-	LOCAL_CHAIN_ID,
 	revealModeFor,
 	revealOnScheduleFailure,
+	revealStatusIntervalMs,
 	scheduledTurn,
 	type FuzdExtensions,
 	type ScheduledReveal,
@@ -685,7 +685,8 @@ export function createGameContext(core: CoreServices): GameContext {
 		}),
 		cycleInfo: crg.game.cycleInfo,
 		endpoint: fuzdEndpoint,
-		intervalMs: chainId === LOCAL_CHAIN_ID ? 1_000 : 5_000,
+		// A local dev chain's reveal phase is seconds long.
+		intervalMs: revealStatusIntervalMs(chainId),
 	});
 
 	// THE CAMERA FOLLOWS THE ARMY, and the minimap sends it elsewhere: both read
