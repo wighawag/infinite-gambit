@@ -99,6 +99,8 @@ pnpm contracts:test
 pnpm --filter ./web test:unit
 ```
 
+`pnpm verify` is what a green tree means. In a fresh clone, run `node scripts/fetch-stems.mjs` once before it: one of its tests compares this repository with the template it grows from, and fails until that has been fetched.
+
 Deploy to a network (Sepolia here), with `ETH_NODE_URI_sepolia` and the deployer key set in `contracts/.env.local`:
 
 ```bash
@@ -107,7 +109,7 @@ pnpm build sepolia                              # exports the deployment, then b
 pnpm web:serve                                  # serves the build the way an IPFS gateway would
 ```
 
-More detail on the tooling (deploy scripts, environment variables, development modes) is in [`README.template.md`](README.template.md).
+More detail on the tooling (deploy scripts, environment variables, development modes) is in [`README.template.md`](README.template.md). [`dev/README.md`](dev/README.md) is about the dev stack: the ports and how to move them (the app is at <http://localhost:5173> by default), several checkouts side by side with `pnpm localup start`, and what to do when a browser wallet signs with a stale nonce after the local chain restarted. [`TEMPLATE-TREE-NODE.md`](TEMPLATE-TREE-NODE.md) says how this repository takes an update from its template, and [`TEMPLATE-TREE.md`](TEMPLATE-TREE.md) what it inherits.
 
 ## Deployed contracts
 
