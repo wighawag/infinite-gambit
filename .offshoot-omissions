@@ -216,3 +216,13 @@ web/e2e/tests/out-of-gas.e2e.ts
 web/e2e/tests/table.e2e.ts
 web/e2e/tests/fuzd.e2e.ts
 web/e2e/tests/fuzd-fallback.e2e.ts
+
+# ---------------------------------------------------------------------------
+# THE TEMPLATE'S BRANCH PAGES. A `README.<variant>.md` describes one branch of
+# the repository it is written in, and is true only there: these three name the
+# reference game's files, which this repo replaces with its own game. They stay
+# in template-commit-reveal, on the branches they describe, and `README.md`
+# here links them (under "Run it locally").
+README.fuzd-pixi-indexer.md
+README.indexer.md
+README.pixi-js.md
