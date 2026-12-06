@@ -8,15 +8,15 @@
 # A modified file is a conflict on every cascade that touches it, so each one
 # here is a cost paid on purpose, and the reason says what it buys.
 #
-# AND IT IS CHECKED. `web/test/offshoot-divergences.test.ts` fails when a file
+# AND IT IS CHECKED. `web/test/offshoot-tree.test.ts` fails when a file
 # differs from the stem commit last merged and is not listed here, and when a
-# listed file no longer differs. `scripts/check-stem-drift.mjs` (run by
-# `scripts/apply-omissions.sh` during a merge) is the other half: a modified
+# listed file no longer differs. `offshoot tree check drift` (run by
+# `offshoot tree apply-omissions` during a merge) is the other half: a modified
 # file whose content is the stem's own older version, which a merge resolved
 # "ours" leaves behind, is drift rather than a divergence, and does not belong
 # here. Written at step I1 of jolly-roger's docs/plans/template-tree-features.md
-# (2026-11-17), modelled on stratagems' list and test; the check moves to the
-# tree's root at that plan's step V1.
+# (2026-11-17), modelled on stratagems' list and test; the check moved to the
+# tree's root at that plan's step V1, then into offshoot (`offshoot tree`).
 #
 # FORMAT. One file per line: its path, then its reason. `#` starts a comment.
 
