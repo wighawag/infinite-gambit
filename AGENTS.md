@@ -8,8 +8,6 @@ Start with `CONTEXT.md` (the words), then `work/specs/` (what we are building) a
 
 `pnpm i`
 
-**Check how `pnpm` is reached before assuming** (`pnpm --version`; on some hosts it is not on PATH and lives at `~/.volta/bin/pnpm`, on others it is on PATH and volta is not installed at all).
-
 **`web/src/lib/deployments.ts` is generated and gitignored.** The root `prepare` script (`scripts/ensure-deployments.mjs`) creates it on install. A `check` failure inside `#lib/core` usually means it needs regenerating, not that shared code is broken.
 
 # frontend
