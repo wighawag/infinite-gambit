@@ -123,26 +123,20 @@ This launches:
 
 ### Manual Development
 
-If you prefer running services individually:
+If you prefer running services individually, run each in its own terminal the scripts the panes of `dev/zellij.kdl` run. On `main` they are these; a branch that adds a service (a wallet host, a notifier, fuzd) adds its pane there, and its script is to run too:
 
-1. Start the local Ethereum node:
+```bash
+pnpm contracts:node:local        # a local chain
+pnpm contracts:node:purgatory    # the endpoint the app and the deploy use, in front of it
+pnpm contracts:faucet            # the dev faucet
+pnpm contracts:compile:watch     # compile, again on every change
+pnpm contracts:deploy:watch localhost --ts ../web/src/lib/deployments.ts   # deploy, again on every change
+pnpm contracts:build:watch       # the contracts package's TypeScript, which the app imports
+pnpm web:dev                     # the web application
+pnpm web:check:watch             # the type checker, again on every change
+```
 
-   ```bash
-   pnpm contracts:node:local
-   ```
-
-2. In another terminal, compile and deploy:
-
-   ```bash
-   pnpm contracts:compile
-   pnpm contracts:deploy localhost --skip-prompts
-   pnpm contracts:export localhost --ts ../web/src/lib/deployments.ts
-   ```
-
-3. Start the web development server:
-   ```bash
-   pnpm web:dev
-   ```
+The local chain alone is not enough: it listens on `PORT_NODE`, behind purgatory on `PORT_RPC`, which is what the deploy and the app reach ([`dev/README.md`](dev/README.md) says more about the ports).
 
 ## Usage
 
@@ -210,6 +204,10 @@ pnpm web:build
 ```bash
 pnpm web:serve
 ```
+
+#### Packages the App Builds, in E2E
+
+The e2e run happens in a git worktree. A game whose app imports something it builds (a workspace package's `dist`) names it in an `"e2e": {"linkBuilt": [...]}` field of the root `package.json`, and the run links it into its worktree (see `web/TESTING.md`, "The run happens in a git worktree").
 
 ### Full Stack Commands
 
