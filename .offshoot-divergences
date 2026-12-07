@@ -23,7 +23,7 @@
 # The repo's identity and its documents
 README.md                                 the game's README: its rules, how to run it, its Sepolia addresses (the template's is README.template.md)
 LICENSE                                   the game's licence, AGPL-3.0 (the template's is MIT)
-AGENTS.md                                 chess's own: the game's rules, words, commit-reveal rules and how it takes an update from the stem
+AGENTS.md                                 chess's own: the game's rules, words, commit-reveal rules, its LAN package (flake, nix/pnpm-deps.hash) and how it takes an update from the stem
 CONTEXT.md                                the framework's glossary with this game's section (army, move, spawn point, capture, stone, ...)
 .offshoot-omissions                       chess's own omissions: the reference game and what chess replaces it with
 web/src/web-config.json                   the brand: Infinite Gambit's name, description and canonical URL
