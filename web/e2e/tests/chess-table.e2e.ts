@@ -1,3 +1,4 @@
+import {keptSignInOrigins} from '../fixtures/account-data';
 import type {Page} from '@playwright/test';
 import {test, expect, describe, connectPageAs} from '../fixtures/test';
 import {
@@ -130,6 +131,7 @@ describe('A table for a fixed set of players', () => {
 	test('is created, joined by link, started, advanced early and by the clock, a vanished member forfeited, and played to its end', async ({
 		connectedPage,
 		browser,
+		baseURL,
 		authoriseBrowser,
 	}) => {
 		// Three cycles of a 45 s commit phase and a 15 s reveal, two browsers.
@@ -180,7 +182,8 @@ describe('A table for a fixed set of players', () => {
 
 		// THE GUEST, in a browser of their own, from the invite link.
 		const guestContext = await browser.newContext({
-			storageState: {cookies: [], origins: []},
+			// The sign-in kept, as the fixture's own page keeps it.
+			storageState: {cookies: [], origins: keptSignInOrigins(baseURL)},
 		});
 		const guest = await guestContext.newPage();
 		let second: Awaited<ReturnType<typeof cycleOf>>;
