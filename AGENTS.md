@@ -1,6 +1,6 @@
 # infinite-gambit
 
-An onchain infinite-board chess game built on a commit-reveal foundation. This repo is a FINAL GAME, not a template: nothing descends from it. It was generated from `template-commit-reveal@with/fuzd-pixi-indexer` and still takes updates from it as a node of the `offshoot-fanout` cascade (the `stem` remote, and `fanout.config.json` on the `offshoot` branch), which is the only reason some sections below talk about upstream.
+An onchain infinite-board chess game built on a commit-reveal foundation. This repo is a FINAL GAME, not a template: nothing descends from it. It was generated from `template-commit-reveal@with/fuzd-pixi` and still takes updates from it as a node of the `offshoot-fanout` cascade (the `stem` remote, and `fanout.config.json` on the `offshoot` branch), which is the only reason some sections below talk about upstream.
 
 Start with `CONTEXT.md` (the words), then `work/specs/` (what we are building) and `docs/adr/` (why it is built that way).
 

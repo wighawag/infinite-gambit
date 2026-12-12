@@ -213,10 +213,11 @@ web/e2e/tests/fuzd-fallback.e2e.ts
 
 # ---------------------------------------------------------------------------
 # THE TEMPLATE'S BRANCH PAGES. A `README.<variant>.md` describes one branch of
-# the repository it is written in, and is true only there: these three name the
+# the repository it is written in, and is true only there: these two name the
 # reference game's files, which this repo replaces with its own game. They stay
 # in template-commit-reveal, on the branches they describe, and `README.md`
-# here links them (under "Run it locally").
-README.fuzd-pixi-indexer.md
-README.indexer.md
+# here links them (under "Run it locally"). The stem's branch was named
+# `with/fuzd-pixi-indexer` (with a third page, `README.indexer.md`) until the
+# conquest-tree plan's CB1c (2026-12-12, on jolly-roger's `work` branch).
+README.fuzd-pixi.md
 README.pixi-js.md
