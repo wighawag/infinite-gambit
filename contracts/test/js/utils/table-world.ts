@@ -17,7 +17,8 @@ import {SECRET, describePiece, type Piece} from './moves-world.js';
 /**
  * TABLES ON THE TIGHTEST GRID: a lobby implementation built like
  * `deploy/030_deploy_lobby.ts`'s (the world's routes plus the base's
- * `CommitRevealLobby`, `TimedWithEarlyAdvance`), but with the spawn spacing at
+ * `CommitRevealLobby`, each table on its own clock, `TimedWithEarlyAdvance`
+ * at 60 + 30 s here), but with the spawn spacing at
  * 6, the move suites' grid, so a table's seats stand where
  * `utils/moves-world.ts`'s armies do and meet in a cycle:
  *
@@ -27,8 +28,12 @@ import {SECRET, describePiece, type Piece} from './moves-world.js';
  * The spacing is the table's parameter; the deployed tables use 9.
  */
 
-const COMMIT_PHASE = 60n;
-const REVEAL_PHASE = 30n;
+/** The clock every table here is created on (a table's clock is its own). */
+const TABLE_CLOCK = {
+	cyclePolicy: CYCLE_POLICY.TimedWithEarlyAdvance,
+	commitPhaseDuration: 60,
+	revealPhaseDuration: 30,
+};
 
 type Fixtures = ReturnType<typeof setupFixtures>;
 
@@ -40,17 +45,20 @@ export function tableWorld(params: {
 
 	async function deployTables() {
 		const f = await deployAll();
+		// No clock of its own: every clock field zero, the table's read off
+		// its clone (`clockPerTable`), as `030_deploy_lobby.ts` builds it.
 		const config = {
 			startTime: 0n,
-			commitPhaseDuration: COMMIT_PHASE,
-			revealPhaseDuration: REVEAL_PHASE,
+			commitPhaseDuration: 0n,
+			revealPhaseDuration: 0n,
 			time: zeroAddress,
 			tokens: f.GameToken.address,
 			stake: DEFAULT_STAKE,
 			spawnSpacing: 6n,
 			openSpawnPoints: 8n,
 			actionsPerReveal: DEFAULT_ACTIONS_PER_REVEAL,
-			cyclePolicy: BigInt(CYCLE_POLICY.TimedWithEarlyAdvance),
+			cyclePolicy: 0n,
+			clockPerTable: true,
 		};
 		const route = (name: string, artifact: unknown) => ({
 			name,
@@ -81,6 +89,7 @@ export function tableWorld(params: {
 							time: config.time,
 							actionsPerReveal: config.actionsPerReveal,
 							cyclePolicy: config.cyclePolicy,
+							clockPerTable: config.clockPerTable,
 						},
 					],
 				},
@@ -115,7 +124,7 @@ export function tableWorld(params: {
 				{
 					account: alice,
 					functionName: 'createGame',
-					args: [seats, cycles, gameOptions],
+					args: [seats, cycles, gameOptions, TABLE_CLOCK],
 				} as never,
 			);
 			const [created] = parseEventLogs({

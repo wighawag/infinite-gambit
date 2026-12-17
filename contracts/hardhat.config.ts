@@ -38,6 +38,14 @@ const config: HardhatUserConfig = {
 				// builds one.
 				path: process.env.SOLC_PATH || undefined,
 				settings: {
+					// THE OPTIMIZER, so the test build and the offline world in the
+					// tab (which deploys this profile's artifacts) fit under the
+					// 24,576-byte limit: the Reveal route was 24,455 bytes
+					// unoptimised and the base's per-table clock (a table reads
+					// its clock off its clone) put it at 25,017. Decided by the
+					// human (2026-12-17, the table-clock plan's CK3). Deployed
+					// contracts use `production`.
+					optimizer: {enabled: true, runs: 200},
 					evmVersion: 'london',
 				},
 			},

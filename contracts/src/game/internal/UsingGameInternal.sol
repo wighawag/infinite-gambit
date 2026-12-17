@@ -106,8 +106,10 @@ abstract contract UsingGameInternal is UsingGameBoard, UsingGameEvents {
         record.deployCycle = _cycle32(cycleNumber);
         record.index = _registerArmy(army);
         // Only a cycle that advances reads who it waits for, so only there is
-        // the army remembered for the sweep ({_sweepDeadArmies}).
-        if (CYCLE_POLICY != CyclePolicy.Timed) {
+        // the army remembered for the sweep ({_sweepDeadArmies}). The policy
+        // is the clock this address plays by: a table reads its own, off its
+        // clone.
+        if (_clock().policy != CyclePolicy.Timed) {
             _awaitedArmies.push(army);
         }
         CommitReveal.withdraw(uint256(uint160(owner)), STAKE);
@@ -319,7 +321,7 @@ abstract contract UsingGameInternal is UsingGameBoard, UsingGameEvents {
     ///      the list is empty. Elsewhere the list is bounded by the seats, and
     ///      an army found dead leaves it for good, so each is swept once.
     function _sweepDeadArmies() internal {
-        if (CYCLE_POLICY == CyclePolicy.Timed) return;
+        if (_clock().policy == CyclePolicy.Timed) return;
         (uint64 cycleNumber, ) = _cycleNumber();
         uint256 n = _awaitedArmies.length;
         for (uint256 k = n; k > 0; k--) {
@@ -341,7 +343,7 @@ abstract contract UsingGameInternal is UsingGameBoard, UsingGameEvents {
         uint64 cycleNumber
     ) internal view returns (Attendance memory attendance) {
         attendance = _attendance(cycleNumber);
-        if (CYCLE_POLICY == CyclePolicy.Timed) return attendance;
+        if (_clock().policy == CyclePolicy.Timed) return attendance;
         for (uint256 k = 0; k < _awaitedArmies.length; k++) {
             uint256 army = _awaitedArmies[k];
             if (_isWaitedFor(army) && _isDead(army, cycleNumber)) {

@@ -445,8 +445,11 @@ export const config = {
 		},
 		/**
 		 * GAMES FOR A FIXED SET OF PLAYERS: the lobby implementation every table
-		 * is a clone of (`deploy/030_deploy_lobby.ts`), so these are every
-		 * table's rules, fixed per deployment (a clone cannot carry its own).
+		 * is a clone of (`deploy/030_deploy_lobby.ts`). The chunk and the gas
+		 * are every table's, fixed per deployment. The clock is NOT: each table
+		 * carries its own, chosen by its creator, and the three clock fields
+		 * here are only the clock a client offers first (`defaultTableClock`
+		 * in the factory's `linkedData`).
 		 *
 		 * `TimedWithEarlyAdvance`, because a table has a closed set to be
 		 * unanimous about: the reveal phase opens the moment everyone has
@@ -456,7 +459,7 @@ export const config = {
 		 * slower than one, and only the absent pay for the length.
 		 *
 		 * The commit gas is the world's: a table runs the same routes behind a
-		 * clone. Its reveal gas is `LOBBY_REVEAL_GAS`, the world's worst plus a
+		 * clone, reading its clock from the clone. Its reveal gas is `LOBBY_REVEAL_GAS`, the world's worst plus a
 		 * table's listing of the zones it touches (`test/js/GasBudget.test.ts`).
 		 * Measured by `test/js/Lobby.test.ts`: the start of a two-member table
 		 * about 173,000.

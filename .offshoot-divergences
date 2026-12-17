@@ -36,6 +36,7 @@ package.json                              infinite-gambit's root: its name, its 
 pnpm-workspace.yaml                       protobufjs' install script skipped (pinnace's), as pnpm 10 did
 pnpm-lock.yaml                            the lockfile of this workspace's dependencies (pinnace among them)
 contracts/package.json                    infinite-gambit-contracts: the package name and its license
+contracts/hardhat.config.ts               the optimizer in the default profile: chess's Reveal route does not fit under 24,576 bytes unoptimised
 web/package.json                          infinite-gambit-web: the package name, its license and the contracts package it depends on, and `#app-specific` naming chess's game.ts, not the reference game's
 helper-services/fuzd/package.json         infinite-gambit-fuzd: the package name and its license
 web/.env                                  PUBLIC_RENDERER, which board the play page draws (canvas or pixi)

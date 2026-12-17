@@ -23,8 +23,11 @@ for (const [where, abi] of [
 	['the world', records.contracts.Game.abi],
 	[
 		'a table',
-		chessLobby.deploymentsAt(records, {address: TABLE, openedAtBlock: 0})
-			.contracts.Game.abi,
+		chessLobby.deploymentsAt(records, {
+			address: TABLE,
+			openedAtBlock: 0,
+			clock: {cyclePolicy: 2, commitPhaseDuration: 45, revealPhaseDuration: 15},
+		}).contracts.Game.abi,
 	],
 ] as const) {
 	describe(`the whole-move route, at ${where}`, () => {

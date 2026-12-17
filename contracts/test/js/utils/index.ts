@@ -320,6 +320,9 @@ export async function deployGameWith(
 		openSpawnPoints: options.openSpawnPoints ?? 8n,
 		actionsPerReveal: options.actionsPerReveal ?? DEFAULT_ACTIONS_PER_REVEAL,
 		cyclePolicy: BigInt(options.cyclePolicy),
+		// The world's shape: the clock is this deployment's (a table's routes
+		// read the table's: `Lobby.test.ts`).
+		clockPerTable: false,
 	};
 
 	const routes = [

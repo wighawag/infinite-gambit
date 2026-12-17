@@ -70,7 +70,7 @@ abstract contract UsingGameTable is UsingGameInternal {
         record.spawnIndexPlusOne = index + 1;
         record.index = armyIndex;
         record.atTable = true;
-        if (CYCLE_POLICY != CyclePolicy.Timed) {
+        if (_clock().policy != CyclePolicy.Timed) {
             _awaitedArmies.push(army);
         }
         _spawns[index] = SpawnRecord({

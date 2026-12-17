@@ -313,7 +313,8 @@ abstract contract UsingGameStore is
                 revealPhaseDuration: config.revealPhaseDuration,
                 time: config.time,
                 actionsPerReveal: config.actionsPerReveal,
-                cyclePolicy: config.cyclePolicy
+                cyclePolicy: config.cyclePolicy,
+                clockPerTable: config.clockPerTable
             })
         )
     {
