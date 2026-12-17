@@ -274,9 +274,11 @@ export const OFFLINE_DEPLOYMENT = {
 			// gas budget is measured at exactly this K (`GasBudget.test.ts`).
 			openSpawnPoints: OFFLINE_OPEN_SPAWN_POINTS,
 		},
-		// A TABLE RUNS THE WORLD'S CLOCK HERE, for the world's reason (point 1
-		// on this module): the Manual cycle with both durations zero, every
-		// phase closed by its members. Everything else is the lobby's own.
+		// A TABLE HERE IS CREATED ON THE WORLD'S CLOCK (the factory's
+		// `defaultTableClock`, from these three fields), for the world's
+		// reason (point 1 on this module): the Manual cycle with both
+		// durations zero, every phase closed by its members. Everything else
+		// is the lobby's own.
 		Lobby: {
 			...config.data.Lobby.default,
 			cyclePolicy: CYCLE_POLICY.Manual,

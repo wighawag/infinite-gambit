@@ -459,8 +459,9 @@ export const config = {
 		 * slower than one, and only the absent pay for the length.
 		 *
 		 * The commit gas is the world's: a table runs the same routes behind a
-		 * clone, reading its clock from the clone. Its reveal gas is `LOBBY_REVEAL_GAS`, the world's worst plus a
-		 * table's listing of the zones it touches (`test/js/GasBudget.test.ts`).
+		 * clone, reading its clock from the clone. Its reveal gas is
+		 * `LOBBY_REVEAL_GAS`, the world's worst plus a table's listing of the
+		 * zones it touches (`test/js/GasBudget.test.ts`).
 		 * Measured by `test/js/Lobby.test.ts`: the start of a two-member table
 		 * about 173,000.
 		 */
