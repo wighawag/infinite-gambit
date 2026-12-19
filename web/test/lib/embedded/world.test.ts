@@ -1,5 +1,4 @@
 import {describe, it, expect, afterEach} from 'vitest';
-import {get} from 'svelte/store';
 import {createContext} from '#lib/context/index.js';
 import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import buildTimeDeployments from '#lib/deployments.js';
@@ -43,28 +42,27 @@ import {
 
 // No `.svelte.` infix, so this runs in the `server` project: node, no DOM.
 // That is not a compromise, it is the harness this deserves - webevm's core
-// runs under node, so a WHOLE WORLD (a chain, a real deploy, a context built
-// on both) is testable without a browser.
+// runs under node, so a WHOLE WORLD (a chain, a real deploy, a context built on
+// both) is testable without a browser.
 //
-// WHAT THIS PINS, and why it is the honest measure of this branch:
-// `createContext({establishConnection})` has had exactly one caller since the
-// parameter landed, and it was the test asserting that core does not reach for
-// the remote connection behind the parameter's back. With one world that test
-// cannot tell a context describing the world it was given from one describing
-// the app's build-time chain, because they are the same. Here they are not:
-// the chain id, the contract addresses and the records all differ from the
-// generated `#lib/deployments`, so every assertion below fails if the context
-// quietly falls back.
+// PORTED FROM THE STEM, where it deployed a greetings registry, and the port is
+// the point rather than the provenance. `createContext({establishConnection})`
+// has had exactly one caller in THIS repo since the parameter landed, and it
+// was the test asserting that core does not reach for the remote connection
+// behind the parameter's back. With one world that test cannot tell a context
+// describing the world it was given from one describing the app's build-time
+// chain, because they are the same. Here they are not: the chain id, the
+// contract addresses and the records all differ from the generated
+// `#lib/deployments`, so every assertion below fails if the context quietly
+// falls back.
+//
+// AND WHAT IT DEPLOYS IS THIS GAME'S OWN OFFLINE DEPLOYMENT, not a copy of it.
+// The mechanism is already covered by the four suites beside this one; what was
+// untested is the DATA - a manual cycle policy with both phase durations zero,
+// with everything measured against these contracts left alone.
 
-const DEPLOYER =
-	'0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80' as const;
-const ADMIN =
-	'0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d' as const;
-const DEPLOYER_ADDRESS = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
-const ADMIN_ADDRESS = '0x70997970C51812dc3A010C7d01b50e0d17dc79C8';
-
-// A minted id (see chain-id.ts). Fixed here so the assertions can name it.
 const CHAIN_ID = 9007199254740123;
+const DEPLOYER_ADDRESS = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
 
 let world: EmbeddedWorld | undefined;
 afterEach(async () => {
@@ -78,22 +76,22 @@ async function buildWorld(overrides?: {provision?: Provision}) {
 	return createEmbeddedWorld({
 		chainId: CHAIN_ID,
 		chain: {
-			name: 'Embedded',
+			name: 'Offline',
 			nativeCurrency: {name: 'Ether', symbol: 'ETH', decimals: 18},
+			properties: {...config.chains[31337].properties},
 		},
 		rocketh: {config, extensions},
-		scripts: APP_SCRIPTS,
-		accounts: {deployer: DEPLOYER, admin: ADMIN},
-		initialBalances: {
-			[DEPLOYER_ADDRESS]: 10n ** 24n,
-			[ADMIN_ADDRESS]: 10n ** 24n,
-		},
+		environment: OFFLINE_DEPLOYMENT.environment,
+		scripts: [...OFFLINE_DEPLOYMENT.scripts],
+		data: {...OFFLINE_DEPLOYMENT.data},
+		accounts: {...OFFLINE_DEPLOYMENT.accounts},
+		initialBalances: {...OFFLINE_DEPLOYMENT.initialBalances},
 		...(overrides?.provision ? {provision: overrides.provision} : {}),
 	});
 }
 
-describe('an embedded world', () => {
-	it('boots a chain and runs the app\u2019s real deploy scripts on it', async () => {
+describe('this game\u2019s offline world', () => {
+	it('boots a chain and runs the game\u2019s real deploy scripts on it', async () => {
 		world = await buildWorld();
 
 		// The records come from the deploy that just ran, and the chain they
@@ -102,28 +100,22 @@ describe('an embedded world', () => {
 		const inTab = world.deployments.get();
 		expect(inTab.chain.id).toBe(CHAIN_ID);
 		expect(inTab.chain.id).not.toBe(buildTimeDeployments.chain.id);
-		// Case-insensitive: a deterministic (CREATE2) deploy records a
-		// checksummed address.
-		expect(inTab.contracts[APP_CONTRACT].address).toMatch(/^0x[0-9a-f]{40}$/i);
+		expect(inTab.contracts.Game.address).toMatch(/^0x[0-9a-fA-F]{40}$/);
 
-		// NOT "and a different ADDRESS from the build-time one", which is false
-		// and was asserted here until the first developer ran the stack. This
-		// deploy is deterministic (every contract through the CREATE2 factory,
-		// see "Deterministic deployments" in README.md), so an embedded world
-		// lands its contracts at exactly the addresses a fresh LOCAL deploy
-		// does. The assertion passed only
-		// because the generated `#lib/deployments` was the install-time SEPOLIA
-		// fallback; `pnpm start` deploys locally and re-exports, and then it
-		// failed with one address diffed against itself. Two identical recipes
-		// producing one address is not the world leaking. What makes these
-		// records THIS world's is that the code is there, on this chain.
-		const code = await world.provider.request({
-			method: 'eth_getCode',
-			params: [inTab.contracts[APP_CONTRACT].address, 'latest'],
-		});
-		expect(code).toMatch(/^0x[0-9a-f]{2,}$/);
+		// NOT "at a different ADDRESS from the build-time one", which would be
+		// false: the deploy is deterministic (every contract through the CREATE2
+		// factory, see "Deterministic deployments" in README.md), so an embedded
+		// world lands its contracts at exactly the addresses a fresh local
+		// deploy does. What makes these records THIS world's is that the code
+		// is there, on this chain.
+		for (const name of ['Game', 'GameToken', 'StakeSale'] as const) {
+			const code = await world.provider.request({
+				method: 'eth_getCode',
+				params: [inTab.contracts[name].address, 'latest'],
+			});
+			expect(code, name).toMatch(/^0x[0-9a-f]{2,}$/);
+		}
 
-		// And the chain agrees it is that chain.
 		const chainId = await world.provider.request({method: 'eth_chainId'});
 		expect(BigInt(chainId as string)).toBe(BigInt(CHAIN_ID));
 	});
@@ -173,7 +165,7 @@ describe('an embedded world', () => {
 		// produce a context that behaves identically against one world and points
 		// at the wrong chain the moment there are two.
 		expect(context.deployments).toBe(world.deployments);
-		expect(get(context.deployments).chain.id).toBe(CHAIN_ID);
+		expect(context.deployments.get().chain.id).toBe(CHAIN_ID);
 		expect(context.publicClient.chain?.id).toBe(CHAIN_ID);
 	});
 
@@ -184,12 +176,12 @@ describe('an embedded world', () => {
 		});
 
 		// The end of the chain of trust: a request made through the context
-		// reaches the node this world booted. Nothing is mocked between them -
-		// the transport wraps the connection's provider, which wraps the node.
+		// reaches the node this world booted. Nothing is mocked between them - the
+		// transport wraps the connection's provider, which wraps the node.
 		const deployments = world.deployments.get();
 		await expect(
 			context.publicClient.getCode({
-				address: deployments.contracts[APP_CONTRACT].address,
+				address: deployments.contracts.Game.address,
 			}),
 		).resolves.toMatch(/^0x[0-9a-f]+$/);
 		await expect(context.publicClient.getChainId()).resolves.toBe(CHAIN_ID);
@@ -436,6 +428,47 @@ describe('a table in this game\u2019s offline world', () => {
 			nativeCurrency: records.chain.nativeCurrency,
 			rpcUrls: {default: {http: [] as string[]}},
 		};
+		const reader = createPublicClient({
+			chain,
+			transport: custom(world.provider as never),
+		});
+		const account = privateKeyToAccount(CREATOR.privateKey);
+		const client = createWalletClient({
+			account,
+			chain,
+			transport: custom(world.provider as never),
+		});
+		let sends = 0;
+		const calls: string[] = [];
+		const creator: OfflineTableCreator = {
+			address: CREATOR.address,
+			writeContract: (request) => {
+				sends++;
+				calls.push(request.functionName);
+				return client.writeContract({
+					...request,
+					account,
+					chain: null,
+				} as never);
+			},
+		};
+		const store = new Map<string, string>();
+		const storage = {
+			getItem: (key: string) => store.get(key) ?? null,
+			setItem: (key: string, value: string) => void store.set(key, value),
+		};
+		return {
+			records,
+			reader,
+			creator,
+			storage,
+			store,
+			sends: () => sends,
+			calls,
+			factory: gameLobby!.factory(records).address,
+			implementation: gameLobby!.implementation(records).address,
+		};
+	}
 
 	async function boot(
 		at: Awaited<ReturnType<typeof tableWorld>>,
@@ -582,11 +615,11 @@ describe('a table in this game\u2019s offline world', () => {
 			TABLE_STORAGE_KEY,
 			'0x00000000000000000000000000000000000000aa',
 		);
-		expect(balanceSet).toBe(10000n);
-		const balance = await world.provider.request({
-			method: 'eth_getBalance',
-			params: [ADMIN_ADDRESS, 'latest'],
-		});
-		expect(BigInt(balance as string)).toBe(10000n);
+		const {opened} = await boot(at);
+		expect(opened.kind).toBe('incoherent');
+		expect(at.sends()).toBe(0);
+
+		at.store.set(TABLE_STORAGE_KEY, 'not an address');
+		expect((await boot(at)).opened.kind).toBe('incoherent');
 	});
 });

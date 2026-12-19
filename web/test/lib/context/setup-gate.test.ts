@@ -36,22 +36,7 @@ const STAKE = 100n;
 const staked = {step: 'Loaded', amount: STAKE};
 
 /**
- * A GAME'S STAKE STEP, as a game supplies one: a stake to acquire once the
- * reserve is read and empty, nothing while it is still being read. Written
- * here rather than imported from a game, since this is the framework's gate
- * (the reference game's own step is tested in `test/lib/placement/`).
- */
-function stakeNeeded(reserve: {
-	step: string;
-	amount?: bigint;
-}): {step: 'stake'} | undefined {
-	return reserve.step === 'Loaded' && reserve.amount === 0n
-		? {step: 'stake'}
-		: undefined;
-}
-
-/**
- * The gate as a game composes it: the framework's two ends (signed in,
+ * The gate as this game composes it: the framework's two ends (signed in,
  * authorised) with the game's own stake step between them.
  */
 function setupNeeded(params: {
