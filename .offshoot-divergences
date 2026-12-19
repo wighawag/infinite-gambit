@@ -59,7 +59,6 @@ contracts/src/game/routes/GameReveal.sol  a reveal of piece-moves for an army
 contracts/src/game/routes/GameSimulation.sol the rules run without a chain for the client: legal moves, whole moves of three piece-moves
 contracts/src/tokens/GameToken.sol        a token backed by ETH, redeemed by an exit
 contracts/src/tokens/StakeSale.sol        a seat at a table bought through the sale creates the seat's army
-contracts/test/js/CyclePolicy.test.ts     the cycle policies, played with armies on the lean-rules board
 contracts/test/js/GasBudget.test.ts       chess's gas budget: the worst move and deployment, measured under Amsterdam
 contracts/test/js/Lobby.test.ts           a table seats armies: each seat a new army on the table's grid, the MANUAL table played with passes
 contracts/test/js/Simulation.test.ts      the Simulation route's chess rules
@@ -91,7 +90,6 @@ web/test/lib/context/resume-on-gas.test.ts a submission of moves, not placements
 web/test/lib/context/setup-gate.test.ts   the setup gate for an army: a stake, a refund, a deployment
 web/test/lib/embedded/world.test.ts       the offline world deploys chess: armies, pre-deployed seats, a table's seats as armies
 web/test/lib/app-world.ts                 the world test constants: chess's contracts package and its deploy scripts (read by the stem's offline-world.test.ts)
-web/test/lib/offline-players.test.ts      the world's seats played as chess armies, the greedy bot and a table's seats
 web/test/lib/contracts-js-export.test.ts  the contracts package's sub-path export, through this game's package (infinite-gambit-contracts)
 web/test/lib/game/render/camera.test.ts   the narrow first frame's zoom floor
 web/test/lib/game/render/canvas2d.svelte.test.ts the canvas host with chess's hover

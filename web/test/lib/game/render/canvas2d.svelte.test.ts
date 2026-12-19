@@ -10,19 +10,18 @@ import {squareAt} from '#lib/chess/squares.js';
 import Harness from './Canvas2DHarness.svelte';
 
 /**
- * The canvas-2d host, against a real canvas and real pixels.
- *
- * IT HAD NO TEST AT ALL, and nothing imported it, for the whole time it was the
- * template's second renderer. That is why this is a browser test that reads the
- * canvas back rather than a node test with a stub context: a fake context
- * records the calls you thought to fake, and every drift this file actually
- * found was a disagreement about coordinates, which a call recorder answers
- * with whatever you told it to.
+ * The canvas-2d host, against a real canvas and real pixels, with a renderer
+ * of its own: this is the framework's host, so no game's renderer is in it (the
+ * reference game's board on this host is `test/lib/placement/render/
+ * board-canvas2d.svelte.test.ts`).
  *
  * What it pins is the contract between the three pieces the host wires
- * together, because that is where the drift was: `beginFrame` sets up device
+ * together, because that is where every drift was: `beginFrame` sets up device
  * pixels, `applyCamera` maps game units onto them, and the renderer draws in
- * game units. A change to any one of them alone moves the board.
+ * game units. A change to any one of them alone moves what is drawn. A browser
+ * test that reads the canvas back, not a node test with a stub context: a fake
+ * context records the calls you thought to fake, and a disagreement about
+ * coordinates is answered with whatever you told it.
  */
 
 const SIZE = {width: 240, height: 180};
@@ -79,20 +78,22 @@ function setup(options: {showGrid?: boolean} = {}) {
 	const renderer = createChessBoardRenderer({viewState});
 	const eventEmitter = createCanvasEventEmitter();
 
-	const screen = render(Harness, {
+	render(Harness, {
 		cameraControl,
 		renderer,
 		eventEmitter,
 		width: SIZE.width,
 		height: SIZE.height,
-		showGrid: options.showGrid ?? false,
+		showGrid: false,
 	});
 	// The ResizeObserver is asynchronous; seed the size so the first frame has
-	// a surface to draw on. Same reason as `input.svelte.test.ts`.
+	// a surface to draw on.
 	cameraControl.resize(SIZE.width, SIZE.height);
 
 	const canvas = () => document.querySelector('canvas') as HTMLCanvasElement;
-	return {store, cameraControl, canvas, screen};
+	const show = (points: {x: number; y: number}[], cycleNumber = 1) =>
+		store.set({step: 'Loaded', cycleNumber, points} as ViewStateValue<Points>);
+	return {show, cameraControl, canvas};
 }
 
 /** The colour at a CSS-pixel position, read out of the device-pixel buffer. */
@@ -129,7 +130,6 @@ async function painted(check: () => void) {
 describe('the canvas-2d host', () => {
 	it('sizes its backing store in device pixels and paints the background', async () => {
 		const {canvas} = setup();
-
 		await painted(() => {
 			const ratio = window.devicePixelRatio || 1;
 			expect(canvas().width).toBe(Math.round(SIZE.width * ratio));

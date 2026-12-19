@@ -2,40 +2,33 @@ import {expect} from 'earl';
 import {describe, it} from 'node:test'; // using node:test as hardhat v3 do not support vitest
 import {network} from 'hardhat';
 import {
-	setupFixtures,
-	fundAccount,
-	commitDeployment,
-	revealDeployment,
-	deployGameWith,
+	setupBaseFixtures,
+	deployStubGame,
+	orderChain,
 	cycleClock,
 	idOf,
-	squareAt,
 	CYCLE_POLICY,
-	TURN_BOND,
-	commitmentHashFor,
-	revealTurn,
-	DEFAULT_ACTIONS_PER_REVEAL,
 	type CyclePolicy,
-	type Move,
-} from './utils/index.js';
-import {parseEther, zeroAddress} from 'viem';
-
-const {provider, networkHelpers} = await network.create();
-const {deployAll} = setupFixtures(provider);
-
-/** What the games deployed in this suite will accept in one reveal. */
-const CHUNK = Number(DEFAULT_ACTIONS_PER_REVEAL);
+	type Order,
+} from './commit-reveal/fixtures.js';
 
 /**
- * WHAT A SUBMISSION IS, in a suite about the cycle: a pass. An army's only
- * submission besides its deployment is a pass until moves are a rule, and the
- * cycle counts submissions, not what is in them. Two secrets make two
- * different commitments of the same pass.
+ * THE THREE CYCLE POLICIES, played on the base's stub game
+ * (`src/commit-reveal/test/CommitRevealTableStubGame.sol`, through
+ * `./commit-reveal/fixtures.ts`): the policy is the base's, so its suite needs
+ * no game's contracts, and a game that replaces the reference game keeps it.
  */
-const PASS: Move[] = [];
 
-/** The first open spawn points, one per army a suite deploys. */
-const SPAWN_POINTS = [squareAt(0, 0), squareAt(9, 0), squareAt(9, 9)];
+const {provider, networkHelpers} = await network.create();
+const {deployBase} = setupBaseFixtures(provider);
+
+/** What the games deployed in this suite will accept in one reveal. */
+const CHUNK = 4;
+
+/** An order: the stub's action, standing in for a placement at (x, y). */
+function order(x: number, y: number): Order {
+	return {kind: x % 256, quantity: BigInt(y)};
+}
 
 const SECRET_A =
 	'0x0000000000000000000000000000000000000000000000000000000000000a11';
@@ -44,6 +37,10 @@ const SECRET_B =
 
 const COMMIT_PHASE = 30n;
 const REVEAL_PHASE = 10n;
+
+/** What a member deposits to enter, and what one turn bonds of it. */
+const DEPOSIT = 1000n;
+const TURN_BOND = 50n;
 
 type Cycle = {
 	cycleNumber: bigint;
@@ -61,18 +58,18 @@ type Cycle = {
  * different rules from the ones they are judged by.
  */
 async function gameOn(policy: CyclePolicy, players = 2) {
-	const fixtures = await networkHelpers.loadFixture(deployAll);
+	const fixtures = await networkHelpers.loadFixture(deployBase);
 	const {env, unnamedAccounts} = fixtures;
 
 	const manual = policy === CYCLE_POLICY.Manual;
 	const commitPhaseDuration = manual ? 0n : COMMIT_PHASE;
 	const revealPhaseDuration = manual ? 0n : REVEAL_PHASE;
 
-	const Game = await deployGameWith(fixtures, {
-		name: `Game_policy_${policy}`,
+	const Game = await deployStubGame(env, {
 		cyclePolicy: policy,
 		commitPhaseDuration,
 		revealPhaseDuration,
+		actionsPerReveal: BigInt(CHUNK),
 	});
 
 	const clock = cycleClock({
@@ -82,69 +79,22 @@ async function gameOn(policy: CyclePolicy, players = 2) {
 	});
 
 	const accounts = unnamedAccounts.slice(0, players) as `0x${string}`[];
-
-	// START AT THE TOP OF A COMMIT PHASE, and do it AFTER the deploy rather than
-	// before it. The chain's clock is wall-clock here, so a suite that just
-	// starts committing gets whatever phase the minute happens to be in: these
-	// tests were flaky in exactly that way, reverting `InRevealPhase` on about
-	// one run in four.
-	async function toTopOfNextCycle() {
-		const {cycleNumber} = clock.getCycleNumber(await fixtures.getTimestamp());
-		await fixtures.advanceToTime(clock.cycleStartTime(cycleNumber + 1), true);
-	}
-	if (!manual) await toTopOfNextCycle();
-
-	// ONLY ARMIES ARE MEMBERS, and an army is made by its deployment, which is
-	// itself a cycle's submission: committed, revealed, landed. So every army
-	// is deployed in one cycle and the suite starts at the top of the next,
-	// with every army waited for and nobody having acted. What a member IS is
-	// the one thing `utils` exists to differ about between games.
 	const identities: bigint[] = [];
-	for (let k = 0; k < accounts.length; k++) {
-		await fundAccount({...fixtures, Game}, accounts[k]);
-		const {army} = await commitDeployment(
-			{env, Game},
-			{
-				owner: accounts[k],
-				spawnPoint: SPAWN_POINTS[k],
-				secret: SECRET_A,
-				actionsPerReveal: CHUNK,
-			},
-		);
-		identities.push(army);
+	for (const account of accounts) {
+		// Entering is funding a reserve: the stub's open entry.
+		await env.execute(Game, {
+			account,
+			functionName: 'deposit',
+			args: [idOf(account), DEPOSIT],
+		});
+		identities.push(idOf(account));
 	}
-	if (accounts.length > 0) {
-		if (manual) {
-			await env.execute(Game, {
-				account: accounts[0],
-				functionName: 'advanceCycle',
-				args: [],
-			});
-		} else {
-			const {cycleNumber} = clock.getCycleNumber(await fixtures.getTimestamp());
-			await fixtures.advanceToTime(clock.revealStartTime(cycleNumber), true);
-		}
-		for (let k = 0; k < accounts.length; k++) {
-			await revealDeployment(
-				{env, Game},
-				{
-					account: accounts[k],
-					army: identities[k],
-					spawnPoint: SPAWN_POINTS[k],
-					secret: SECRET_A,
-					actionsPerReveal: CHUNK,
-				},
-			);
-		}
-		if (manual) {
-			await env.execute(Game, {
-				account: accounts[0],
-				functionName: 'advanceCycle',
-				args: [],
-			});
-		} else {
-			await toTopOfNextCycle();
-		}
+
+	// START AT THE TOP OF A COMMIT PHASE, after the setup, so a test never
+	// starts in whatever phase the setup's blocks left it in.
+	if (!manual) {
+		const {cycleNumber} = clock.getCycleNumber(await fixtures.getTimestamp());
+		await fixtures.advanceToTime(clock.cycleStartTime(cycleNumber + 2), true);
 	}
 
 	async function cycle(): Promise<Cycle> {
@@ -161,7 +111,7 @@ async function gameOn(policy: CyclePolicy, players = 2) {
 
 	function commit(
 		i: number,
-		moves: Move[],
+		orders: Order[],
 		secret: `0x${string}`,
 		// An EMPTY turn bonds nothing, which is what an idle player's automatic
 		// commit sends, and it is the case where a bond locks no reserve.
@@ -170,33 +120,32 @@ async function gameOn(policy: CyclePolicy, players = 2) {
 		return env.execute(Game, {
 			account: accounts[i],
 			functionName: 'makeCommitment',
-			args: [
-				identities[i],
-				commitmentHashFor(moves, secret, CHUNK),
-				bond,
-				zeroAddress,
-			],
+			args: [identities[i], orderChain(orders, secret, CHUNK).head, bond],
 		});
 	}
 
-	/**
-	 * Reveal a whole turn, however many transactions it takes.
-	 *
-	 * Every turn in this suite is one chunk, which is the point: what these
-	 * tests are about is the CYCLE, and the cycle's tally counts turns rather
-	 * than transactions.
-	 */
-	function reveal(i: number, moves: Move[], secret: `0x${string}`) {
-		return revealTurn(
-			{env, Game},
-			{
+	/** Reveal a whole turn, one transaction per chunk, in order. */
+	async function reveal(i: number, orders: Order[], secret: `0x${string}`) {
+		for (const chunk of orderChain(orders, secret, CHUNK).chunks) {
+			await env.execute(Game, {
 				account: accounts[i],
-				identity: identities[i],
-				moves,
-				secret,
-				actionsPerReveal: CHUNK,
-			},
-		);
+				functionName: 'reveal',
+				args: [identities[i], chunk.orders, secret, chunk.furtherActions],
+			});
+		}
+	}
+
+	/** Stop being a member: empty the reserve. */
+	async function leave(i: number) {
+		const reserve = (await env.read(Game, {
+			functionName: 'getReserve',
+			args: [identities[i]],
+		})) as bigint;
+		await env.execute(Game, {
+			account: accounts[i],
+			functionName: 'withdraw',
+			args: [reserve],
+		});
 	}
 
 	function advance(by = 0) {
@@ -223,6 +172,7 @@ async function gameOn(policy: CyclePolicy, players = 2) {
 		attendance,
 		commit,
 		reveal,
+		leave,
 		advance,
 		waitForRevealPhase,
 	};
@@ -231,8 +181,8 @@ async function gameOn(policy: CyclePolicy, players = 2) {
 describe('Cycle policy', function () {
 	it('refuses to be pushed when the clock is the only thing that decides', async function () {
 		const game = await gameOn(CYCLE_POLICY.Timed);
-		await game.commit(0, PASS, SECRET_A);
-		await game.commit(1, PASS, SECRET_B);
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await game.commit(1, [order(2, 1)], SECRET_B);
 
 		// Unanimous, and still refused: a purely timed cycle has nothing for a
 		// transaction to do, so offering one would let a caller look like they
@@ -241,11 +191,12 @@ describe('Cycle policy', function () {
 	});
 
 	it('will not advance a game nobody is waiting for', async function () {
-		// No army, so unanimity has no denominator. Without this refusal a
-		// single caller could spin an empty game forward as fast as they liked.
-		// Funding an ACCOUNT does not change that: only armies are members.
-		const game = await gameOn(CYCLE_POLICY.Manual, 0);
-		await fundAccount(game, game.unnamedAccounts[0] as `0x${string}`);
+		const game = await gameOn(CYCLE_POLICY.Manual, 1);
+
+		// The one member leaves, so unanimity has no denominator. Without this
+		// refusal a single caller could spin an empty game forward as fast as
+		// they liked.
+		await game.leave(0);
 		expect((await game.attendance()).waitedFor).toEqual(0n);
 
 		await expect(game.advance()).toBeRejectedWith(/NoOneToWaitFor/);
@@ -265,51 +216,28 @@ describe('Cycle policy', function () {
 			game.env.execute(game.Game, {
 				account: stranger,
 				functionName: 'makeCommitment',
-				args: [
-					BigInt(stranger),
-					commitmentHashFor([], SECRET_B, CHUNK),
-					0n,
-					zeroAddress,
-				],
+				args: [idOf(stranger), orderChain([], SECRET_B, CHUNK).head, 0n],
 			}),
 		).toBeRejectedWith(/NotInGame/);
 
 		expect((await game.attendance()).committed).toEqual(0n);
 	});
 
-	it("will not let an army stop being waited for by emptying its owner's reserve", async function () {
+	it('will not let a player stop being waited for with a turn still open', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 2);
 
 		// An EMPTY turn, which bonds nothing - what an idle player's automatic
-		// commit sends. Where membership is a funded reserve, a player could
-		// otherwise empty theirs, cease to be waited for, and leave the cycle
-		// counting their commitment while no longer counting them: one member
-		// would then satisfy unanimity for two.
-		//
-		// HERE THE STAKE IS THE ARMY'S, and the owner cannot reach it: what the
-		// owner withdraws is their ACCOUNT reserve, which no army's membership
-		// depends on. The COUNTS are the assertion.
+		// commit sends. A zero bond locks no reserve, so without a rule of its
+		// own this player could empty their reserve, cease to be waited for,
+		// and leave the cycle counting their commitment while no longer
+		// counting them. One member would then satisfy unanimity for two and
+		// close the commit phase on somebody who had not acted.
+		// Rejected, and again the COUNTS are the assertion: this game refuses it
+		// as a reserve that cannot be emptied, and a game whose stake is custody
+		// of a token refuses the withdrawal itself. Both keep the denominator
+		// from shrinking under a commitment that is still outstanding.
 		await game.commit(0, [], SECRET_A, 0n);
-		const owner = game.accounts[0];
-		await fundAccount(game, owner, {amount: parseEther('1')});
-		await game.env.execute(game.Game, {
-			account: owner,
-			functionName: 'withdrawFromReserve',
-			args: [parseEther('1')],
-		});
-		await expect(
-			game.env.execute(game.Game, {
-				account: owner,
-				functionName: 'withdrawFromReserve',
-				args: [1n],
-			}),
-		).toBeRejectedWith(/ReserveTooLow/);
-		expect(
-			await game.env.read(game.Game, {
-				functionName: 'getReserve',
-				args: [idOf(owner)],
-			}),
-		).toEqual(0n);
+		await expect(game.leave(0)).toBeRejected();
 
 		const attendance = await game.attendance();
 		expect(attendance.waitedFor).toEqual(2n);
@@ -320,9 +248,9 @@ describe('Cycle policy', function () {
 	it('forgets the tally when the cycle turns over', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 1);
 
-		await game.commit(0, PASS, SECRET_A);
+		await game.commit(0, [order(2, 2)], SECRET_A);
 		await game.advance();
-		await game.reveal(0, PASS, SECRET_A);
+		await game.reveal(0, [order(2, 2)], SECRET_A);
 		await game.advance();
 
 		// A tally that survived the boundary would report last cycle's
@@ -339,8 +267,8 @@ describe('Cycle policy', function () {
 	it('moves on unanimity and never on a majority', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 3);
 
-		await game.commit(0, PASS, SECRET_A);
-		await game.commit(1, PASS, SECRET_B);
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await game.commit(1, [order(2, 1)], SECRET_B);
 
 		// Two of three is a majority and it is not enough. If it were, the two
 		// fast players would have closed the phase on the third, which is the
@@ -348,7 +276,27 @@ describe('Cycle policy', function () {
 		// and committing bought nothing.
 		await expect(game.advance()).toBeRejectedWith(/StillWaitingToCommit/);
 
-		await game.commit(2, PASS, SECRET_A);
+		await game.commit(2, [order(3, 1)], SECRET_A);
+		await game.advance();
+		expect((await game.cycle()).commiting).toEqual(false);
+	});
+
+	it('stops waiting for a member who leaves, which is what unblocks the cycle', async function () {
+		const game = await gameOn(CYCLE_POLICY.Manual, 2);
+
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await expect(game.advance()).toBeRejectedWith(/StillWaitingToCommit/);
+
+		// The silent member takes their reserve out, which is this game's way of
+		// leaving. It settles nothing and costs nothing beyond the departure;
+		// what it does is remove them from the denominator, and that is the
+		// whole of what stops an absent player freezing a game with no clock.
+		await game.leave(1);
+
+		const attendance = await game.attendance();
+		expect(attendance.waitedFor).toEqual(1n);
+		expect(attendance.committed).toEqual(1n);
+
 		await game.advance();
 		expect((await game.cycle()).commiting).toEqual(false);
 	});
@@ -356,8 +304,8 @@ describe('Cycle policy', function () {
 	it('counts a replaced commitment once, not twice', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 2);
 
-		await game.commit(0, PASS, SECRET_A);
-		await game.commit(0, PASS, SECRET_A);
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await game.commit(0, [order(9, 9)], SECRET_A);
 
 		// One player changing their mind must not satisfy unanimity for two.
 		expect((await game.attendance()).committed).toEqual(1n);
@@ -367,8 +315,8 @@ describe('Cycle policy', function () {
 	it('gives back the vote of a player who cancels', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 2);
 
-		await game.commit(0, PASS, SECRET_A);
-		await game.commit(1, PASS, SECRET_B);
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await game.commit(1, [order(2, 1)], SECRET_B);
 		await game.env.execute(game.Game, {
 			account: game.accounts[1],
 			functionName: 'cancelCommitment',
@@ -382,13 +330,13 @@ describe('Cycle policy', function () {
 	it('will not leave a cycle while one of its commitments is still open', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 2);
 
-		const movesA = PASS;
-		const movesB = PASS;
-		await game.commit(0, movesA, SECRET_A);
-		await game.commit(1, movesB, SECRET_B);
+		const ordersA = [order(1, 1)];
+		const ordersB = [order(2, 1)];
+		await game.commit(0, ordersA, SECRET_A);
+		await game.commit(1, ordersB, SECRET_B);
 		await game.advance();
 
-		await game.reveal(0, movesA, SECRET_A);
+		await game.reveal(0, ordersA, SECRET_A);
 
 		// THE SAME ORDER-INDEPENDENCE RULE, ONE LEVEL UP. If this advanced, the
 		// second player's reveal would land in a cycle that had moved on and
@@ -397,7 +345,7 @@ describe('Cycle policy', function () {
 		// reveal still in the mempool has not been counted and this refuses.
 		await expect(game.advance()).toBeRejectedWith(/StillWaitingToReveal/);
 
-		await game.reveal(1, movesB, SECRET_B);
+		await game.reveal(1, ordersB, SECRET_B);
 		const before = await game.cycle();
 		await game.advance();
 		const after = await game.cycle();
@@ -408,9 +356,9 @@ describe('Cycle policy', function () {
 	it('advances a manual cycle into the REVEAL phase, never past it', async function () {
 		const game = await gameOn(CYCLE_POLICY.Manual, 1);
 
-		const moves = PASS;
+		const orders = [order(4, 4)];
 		const before = await game.cycle();
-		await game.commit(0, moves, SECRET_A);
+		await game.commit(0, orders, SECRET_A);
 		await game.advance();
 		const after = await game.cycle();
 
@@ -423,7 +371,7 @@ describe('Cycle policy', function () {
 		expect(after.cycleNumber).toEqual(before.cycleNumber);
 		expect(after.commiting).toEqual(false);
 
-		await game.reveal(0, moves, SECRET_A);
+		await game.reveal(0, orders, SECRET_A);
 	});
 
 	it('opens the reveal phase early without moving the deadline', async function () {
@@ -432,8 +380,8 @@ describe('Cycle policy', function () {
 		const before = await game.cycle();
 		expect(before.commiting).toEqual(true);
 
-		await game.commit(0, PASS, SECRET_A);
-		await game.commit(1, PASS, SECRET_B);
+		await game.commit(0, [order(1, 1)], SECRET_A);
+		await game.commit(1, [order(2, 1)], SECRET_B);
 		await game.advance();
 
 		const after = await game.cycle();
@@ -462,25 +410,25 @@ describe('Cycle policy', function () {
 	it('still accepts a reveal at the nominal time after an early open', async function () {
 		const game = await gameOn(CYCLE_POLICY.TimedWithEarlyAdvance, 1);
 
-		const moves = PASS;
-		await game.commit(0, moves, SECRET_A);
+		const orders = [order(5, 5)];
+		await game.commit(0, orders, SECRET_A);
 		await game.advance();
 
 		// What a scheduler handed a `revealDueAt` at commit time would do: turn
 		// up at the nominal reveal time, long after the window opened early.
 		const {cycleNumber} = game.clock.getCycleNumber(await game.getTimestamp());
 		await game.advanceToTime(game.clock.revealStartTime(cycleNumber) + 1, true);
-		await game.reveal(0, moves, SECRET_A);
+		await game.reveal(0, orders, SECRET_A);
 	});
 
 	it('runs the next cycle from the advance, which is what makes it faster', async function () {
 		const game = await gameOn(CYCLE_POLICY.TimedWithEarlyAdvance, 1);
 
-		const moves = PASS;
+		const orders = [order(6, 6)];
 		const before = await game.cycle();
-		await game.commit(0, moves, SECRET_A);
+		await game.commit(0, orders, SECRET_A);
 		await game.advance();
-		await game.reveal(0, moves, SECRET_A);
+		await game.reveal(0, orders, SECRET_A);
 		await game.advance();
 
 		const after = await game.cycle();
@@ -498,25 +446,25 @@ describe('Cycle policy', function () {
 	it('falls back to the clock when a member never commits', async function () {
 		const game = await gameOn(CYCLE_POLICY.TimedWithEarlyAdvance, 2);
 
-		const moves = PASS;
-		await game.commit(0, moves, SECRET_A);
+		const orders = [order(7, 7)];
+		await game.commit(0, orders, SECRET_A);
 		await expect(game.advance()).toBeRejectedWith(/StillWaitingToCommit/);
 
 		// Nobody is timed out by anybody: the clock is the protection, so a
 		// silent member costs this game its early turnaround and nothing else.
 		await game.waitForRevealPhase();
 		expect((await game.cycle()).commiting).toEqual(false);
-		await game.reveal(0, moves, SECRET_A);
+		await game.reveal(0, orders, SECRET_A);
 	});
 
 	it('never advances as a rider on the last reveal', async function () {
 		const game = await gameOn(CYCLE_POLICY.TimedWithEarlyAdvance, 1);
 
-		const moves = PASS;
-		await game.commit(0, moves, SECRET_A);
+		const orders = [order(8, 8)];
+		await game.commit(0, orders, SECRET_A);
 		await game.advance();
 		const before = await game.cycle();
-		await game.reveal(0, moves, SECRET_A);
+		await game.reveal(0, orders, SECRET_A);
 		const after = await game.cycle();
 
 		// Revealing last is not a different function from revealing first. If
@@ -528,27 +476,21 @@ describe('Cycle policy', function () {
 	});
 
 	it('refuses a configuration with a phase that does not exist', async function () {
-		const fixtures = await networkHelpers.loadFixture(deployAll);
+		const fixtures = await networkHelpers.loadFixture(deployBase);
 
-		// A zero reveal phase makes every commitment unopenable and a zero
-		// commit phase makes every commitment impossible, and both are silent:
-		// the first player to lose their stake is the error message. Refused at
-		// construction instead.
+		// A timed policy with no reveal phase would close every turn before it
+		// could be opened, and a manual one with durations would have a clock
+		// nothing reads: both refused at construction.
 		await expect(
-			deployGameWith(fixtures, {
-				name: 'Game_no_reveal_phase',
+			deployStubGame(fixtures.env, {
 				cyclePolicy: CYCLE_POLICY.Timed,
 				commitPhaseDuration: 30n,
 				revealPhaseDuration: 0n,
 			}),
 		).toBeRejected();
 
-		// And a manual game has no clock, so a duration there describes a
-		// schedule that does not exist - which a client would read back and
-		// draw a countdown with.
 		await expect(
-			deployGameWith(fixtures, {
-				name: 'Game_manual_with_a_clock',
+			deployStubGame(fixtures.env, {
 				cyclePolicy: CYCLE_POLICY.Manual,
 				commitPhaseDuration: 30n,
 				revealPhaseDuration: 10n,
