@@ -131,13 +131,6 @@ web/e2e/tests/delegation.e2e.ts
 # (`offline.e2e.ts`, `offline-hotseat.e2e.ts`, `offline-table.e2e.ts`).
 web/e2e/tests/offline-demo.e2e.ts
 
-# jolly-roger's offline world (`with/embedded-chain`): it deploys the greetings
-# registry omitted above. This game's world is its own,
-# `src/lib/placement/offline.ts`, reached through `#app-specific/offline`
-# (web/package.json), so a game below writes its own world and points that
-# import at it rather than editing a file at this path.
-web/src/lib/offline.ts
-
 # The demo route's unit tests, which went with the route.
 web/test/routes/demo
 
@@ -192,7 +185,7 @@ contracts/test/js/Game.test.ts
 # (it clicks a cell, commits, and waits for "Your placements are on the
 # board"). Its own header asks a game that plays its offline tables its own
 # way to omit it, as this one does. Chess's offline table (`startOfflineTable`
-# in `web/src/lib/offline.ts`) is held in node by `test/lib/embedded/world.test.ts`
+# in `web/src/lib/chess/offline.ts`) is held in node by `test/lib/embedded/world.test.ts`
 # and `test/lib/offline-players.test.ts`; its browser suite is still to be
 # written: `work/notes/observations/e2e-suites-still-drive-the-placement-game.md`.
 web/e2e/tests/offline-table.e2e.ts
