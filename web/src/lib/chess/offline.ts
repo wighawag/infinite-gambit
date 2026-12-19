@@ -25,10 +25,7 @@ import {
 } from '#lib/offline-world.js';
 import {createContext, lobby as gameLobby} from '#lib/context/index.js';
 import type {Context} from '#lib/context/types.js';
-import {
-	createOfflinePlayers,
-	type OfflinePlayer,
-} from './offline-players.js';
+import {createOfflinePlayers, type OfflinePlayer} from './offline-players.js';
 import {createPublicClient, createWalletClient, custom} from 'viem';
 import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
 import {createPlayedTurnStore, type AiLevel} from '#lib/game/core/strategy.js';

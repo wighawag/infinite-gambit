@@ -10,7 +10,10 @@ import {
 	stakeForOfflinePlayer,
 } from '#lib/chess/offline.js';
 import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
-import {createOfflinePlayers, spawnPointForSeat} from '#lib/chess/offline-players.js';
+import {
+	createOfflinePlayers,
+	spawnPointForSeat,
+} from '#lib/chess/offline-players.js';
 import {createPlayedKeys} from '#lib/game/core/played.js';
 import {
 	MOST_SEATS,
