@@ -3,7 +3,7 @@
 
 	THE ROUTE IS THE CHOOSING AND NOTHING ELSE. Booting a chain, running this
 	game's own deploy scripts on it, declaring the manual cycle policy and
-	handing the player their stake all live in `#lib/offline.js`, which is in turn
+	handing the player their stake all live in `#app-specific/offline`, which is in turn
 	composition over `#lib/embedded/index.js`. Nothing world-building belongs in a route:
 	a descendant of this template deletes the routes it inherits, and would throw
 	it away.
@@ -51,7 +51,7 @@
 		offlineWorld,
 		restartPresetWorld,
 		startPresetWorld,
-	} from '#lib/offline.js';
+	} from '#app-specific/offline';
 	import {OFFLINE_PRESETS, presetById} from '#lib/offline-presets.js';
 	import PresetHint from '#lib/ui/offline-world/PresetHint.svelte';
 	import {
@@ -82,7 +82,7 @@
 	// to continue, so every reload after it resumes without asking.
 	onMount(() => {
 		// A DEMO PRESET is asked for by the URL (`?preset=<id>`) and is its own
-		// world, never the one the lobby would restore (`#lib/offline.js`).
+		// world, never the one the lobby would restore (`#app-specific/offline`).
 		const chosen = presetById(page.url.searchParams.get('preset'));
 		if (chosen) void startPresetWorld(chosen);
 		else

@@ -28,7 +28,7 @@ import type {Context} from '#lib/context/types.js';
 import {
 	createOfflinePlayers,
 	type OfflinePlayer,
-} from '#lib/offline-players.js';
+} from './offline-players.js';
 import {createPublicClient, createWalletClient, custom} from 'viem';
 import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
 import {createPlayedTurnStore, type AiLevel} from '#lib/game/core/strategy.js';
@@ -140,7 +140,7 @@ export {firstArmyOf};
  *    them. HOW MANY is the player's, chosen at the lobby before the world
  *    boots (`#lib/game/lobby`, wired to this world by `#lib/offline-lobby.js`), and
  *    it arrives here as a TABLE of seats. What those players DO is
- *    `#lib/offline-players.js`; who is in each seat is `#lib/game/lobby/seats.js`,
+ *    `#lib/chess/offline-players.js`; who is in each seat is `#lib/game/lobby/seats.js`,
  *    which is framework and shared. What is decided here is what each of them is
  *    GIVEN and how this game spells who they are, because that is what differs
  *    per branch and this file differs already.
@@ -1022,7 +1022,7 @@ async function openPresetWorld(
  *    online one depends on. It makes nobody a member: only armies are, so the
  *    world deploys an army with it for the person before the board shows
  *    (`#lib/offline-boot.js`), and every seat the world plays deploys one too
- *    (`#lib/offline-players.js`).
+ *    (`#lib/chess/offline-players.js`).
  * 4. **EVERYONE ELSE AT THE TABLE**, which is gas and a stake for every seat
  *    the lobby laid out and is the same three things over again. They are given
  *    exactly what the human is given and nothing more, so what the world can

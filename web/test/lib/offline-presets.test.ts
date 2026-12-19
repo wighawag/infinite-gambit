@@ -8,7 +8,7 @@ import {
 	PRESET_DEPLOYMENT_DATA,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
+} from '#lib/chess/offline.js';
 import {
 	OFFLINE_PRESETS,
 	PRESET_MNEMONIC,

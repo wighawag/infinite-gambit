@@ -38,7 +38,7 @@ describe('every host the selector can load', () => {
 	].map((m) => `src/lib/${m[1]}`);
 
 	const passed = [
-		...read('src/routes/play/+page.svelte')
+		...read('src/lib/chess/ui/Play.svelte')
 			.match(/<GameCanvas\b([\s\S]*?)\/>/)![1]
 			.matchAll(/(?:^|\s)([a-zA-Z][a-zA-Z0-9]*)=\{/g),
 	].map((m) => m[1]);

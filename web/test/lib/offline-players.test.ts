@@ -17,7 +17,7 @@ import {
 	playedByTheWorld,
 	playedSeatDecider,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
+} from '#lib/chess/offline.js';
 import {
 	SEATS_BY_DEFAULT,
 	seatsPlayedByTheWorld,
@@ -26,7 +26,7 @@ import {
 import {resolveChessConfig} from '#lib/chess/config.js';
 import {buildMoveChain, deploymentAt} from '#lib/chess/commit-reveal.js';
 import {ARMY_STATUS, armyViewOf} from '#lib/chess/armies.js';
-import {createOfflinePlayers, spawnPointForSeat} from '#lib/offline-players.js';
+import {createOfflinePlayers, spawnPointForSeat} from '#lib/chess/offline-players.js';
 import {readable} from 'svelte/store';
 import {lobby as gameLobby} from '#lib/context/index.js';
 import {TABLE_SEATS} from '#lib/game/lobby/lobby.js';
@@ -35,7 +35,7 @@ import {
 	startOfflineTableOnce,
 } from '#lib/game/lobby/offline-table.js';
 import {defaultTableClockOf, NO_GAME_OPTIONS} from '#lib/game/lobby/table.js';
-import {stakeForEveryoneAtTheTable} from '#lib/offline.js';
+import {stakeForEveryoneAtTheTable} from '#lib/chess/offline.js';
 import type {DeploymentsStore} from '#lib/deployments-store.js';
 
 /**

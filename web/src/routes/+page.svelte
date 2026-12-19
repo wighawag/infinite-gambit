@@ -65,7 +65,7 @@
 					<a class="btn" href={route('/lobby/')}>Tables</a>
 				{/if}
 				<!-- OFFLINE IS A WORLD, NOT A DEMO: a chain in this tab
-				     (`routes/offline/`, `#lib/offline.js`). -->
+				     (`routes/offline/`, `#app-specific/offline`). -->
 				<a class="btn" href={route('/offline/')}>Offline</a>
 			</nav>
 			<a class="more" href="#how">How it works</a>

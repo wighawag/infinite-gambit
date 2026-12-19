@@ -27,7 +27,7 @@
  * the simulation. It decides in the COMMIT phase, when the board is the one the
  * cycle started with, which is the board the route judges a move against.
  *
- * Logic only: no store, no component. `#lib/offline.js` wires it to the world.
+ * Logic only: no store, no component. `#lib/chess/offline.js` wires it to the world.
  */
 import {
 	RANDOM_LEVEL,

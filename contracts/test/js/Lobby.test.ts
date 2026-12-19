@@ -64,7 +64,7 @@ const TIMED_CLOCK: TableClock = {
 
 /**
  * THE MANUAL CLOCK, both durations zero: what an offline world offers first
- * (`web/src/lib/offline.ts`, its `data.Lobby`). From the SAME
+ * (`web/src/lib/chess/offline.ts`, its `data.Lobby`). From the SAME
  * implementation and factory as a timed table: the clock is the table's.
  */
 const MANUAL_CLOCK: TableClock = {

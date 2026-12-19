@@ -7,7 +7,7 @@ import {
 	OFFLINE_DEPLOYMENT,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
+} from '#lib/chess/offline.js';
 import {createBytecodeSandbox} from '#lib/game/simulation/index.js';
 import {createPlanning} from '#lib/chess/planning.js';
 import {readMaxPieceMoves, type WholeMoveCall} from '#lib/chess/piece-moves.js';

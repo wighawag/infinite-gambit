@@ -147,7 +147,7 @@ const LOBBY_REVEAL_GAS = 3_380_000n;
 
 /**
  * HOW MANY SPAWN POINTS THE OFFLINE WORLD OPENS (K), which is the one thing
- * `web/src/lib/offline.ts` changes about the open set: enough for every seat
+ * `web/src/lib/chess/offline.ts` changes about the open set: enough for every seat
  * of the largest table the lobby offers (`MOST_SEATS` in
  * `web/src/lib/game/lobby/seats.ts`, ten) to deploy on its own spawn point in
  * one cycle, which is how a fresh offline world starts

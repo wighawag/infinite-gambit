@@ -17,7 +17,7 @@ import {
 	firstArmyOf,
 	withAwaitedDeployments,
 } from '#lib/chess/awaited-deployments.js';
-import {spawnPointForSeat} from '#lib/offline-players.js';
+import {spawnPointForSeat} from '#lib/chess/offline-players.js';
 
 /**
  * THE OPENING OF A FRESH OFFLINE WORLD: every seat, the people at this device
@@ -30,7 +30,7 @@ import {spawnPointForSeat} from '#lib/offline-players.js';
  * starts the way a table does. Online, deployment stays hidden and chosen.
  *
  * HOW, AND WHY ONLY THE HUMANS ARE DEPLOYED HERE. The machine seats keep
- * deploying through their own loop (`#lib/offline-players.js`), which rebuilds a
+ * deploying through their own loop (`#lib/chess/offline-players.js`), which rebuilds a
  * seat's deployment from `spawnPointForSeat(seat, open)` and its derived
  * secret at commit AND at reveal: that is a WIRE, so a boot that placed a
  * machine seat itself would leave a commitment the loop replaces or cannot

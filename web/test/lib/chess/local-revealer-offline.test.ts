@@ -5,7 +5,7 @@ import {
 	OFFLINE_DEPLOYMENT,
 	firstArmyOf,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
+} from '#lib/chess/offline.js';
 import {createLocalRevealer} from '#lib/game/core/local-revealer.js';
 import {localRevealerKey} from '#lib/game/lobby/seats.js';
 import {buildRevealTransactions} from '#lib/game/core/commit-reveal/adapter.js';

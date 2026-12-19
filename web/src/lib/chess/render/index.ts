@@ -14,7 +14,7 @@
  * is only ever reached through dynamic imports (`loadCanvasComponent` and
  * `lazyRenderer`), so a canvas build does not carry pixi.js in its main bundle,
  * and a pixi build loads it only on the play page. Both hosts take the same props, so
- * `routes/play/+page.svelte` does not change with the choice
+ * `ui/Play.svelte` does not change with the choice
  * (`web/test/render-host-boundary.test.ts` checks the first host named below,
  * `web/test/lib/chess/render/choice.test.ts` checks that both match).
  */
@@ -58,7 +58,7 @@ function loadPixiRenderer() {
 }
 
 /**
- * Loaded dynamically, and only in the browser: see `routes/play/+page.svelte`.
+ * Loaded dynamically, and only in the browser: see `ui/Play.svelte`.
  *
  * The pixi host waits for the renderer's module as well, so it is evaluated
  * BEFORE the host creates its pixi `Application`. Pixi registers some render

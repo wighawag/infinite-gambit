@@ -8,9 +8,9 @@ import {
 	firstArmyOf,
 	playedByTheWorld,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
+} from '#lib/chess/offline.js';
 import {deployEverySeat, humanBootSeat} from '#lib/offline-boot.js';
-import {createOfflinePlayers, spawnPointForSeat} from '#lib/offline-players.js';
+import {createOfflinePlayers, spawnPointForSeat} from '#lib/chess/offline-players.js';
 import {createPlayedKeys} from '#lib/game/core/played.js';
 import {
 	MOST_SEATS,
@@ -26,7 +26,7 @@ import {ARMY_STATUS, armyViewOf, type ArmyView} from '#lib/chess/armies.js';
  * chain in node (no `.svelte.` infix: the `server` project).
  *
  * The people sign with keys this file holds, standing in for the world's own
- * burner wallet (which `#lib/offline.js` hands the boot in a browser): what is
+ * burner wallet (which `#lib/chess/offline.js` hands the boot in a browser): what is
  * asserted is the boot's behaviour on chain, not who signs.
  */
 
@@ -60,7 +60,7 @@ type Sends = {address: `0x${string}`; functionName: string}[];
 
 /**
  * A world for a table of `seats`, `humans` of them people, provisioned the way
- * `#lib/offline.js` does it (gas and one stake for every seat, nobody a member),
+ * `#lib/chess/offline.js` does it (gas and one stake for every seat, nobody a member),
  * and a boot that can be cut off at any send, as a closed tab would.
  */
 async function setup(seats: number, humans: number) {

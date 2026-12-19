@@ -37,7 +37,7 @@ pnpm-workspace.yaml                       protobufjs' install script skipped (pi
 pnpm-lock.yaml                            the lockfile of this workspace's dependencies (pinnace among them)
 contracts/package.json                    infinite-gambit-contracts: the package name and its license
 contracts/hardhat.config.ts               the optimizer in the default profile: chess's Reveal route does not fit under 24,576 bytes unoptimised
-web/package.json                          infinite-gambit-web: the package name, its license and the contracts package it depends on, and `#app-specific` naming chess's game.ts, not the reference game's
+web/package.json                          infinite-gambit-web: the package name, its license and the contracts package it depends on, and `#app-specific` naming chess's game.ts, not the reference game's, with `#app-specific/offline` and `#app-specific/play` its offline world and its page
 helper-services/fuzd/package.json         infinite-gambit-fuzd: the package name and its license
 web/.env                                  PUBLIC_RENDERER, which board the play page draws (canvas or pixi)
 
@@ -73,14 +73,11 @@ web/src/lib/game/render/view-transform.ts a floor on the scale, so the board's a
 web/src/lib/embedded/wallet.ts            a fixed mnemonic, for a demo preset whose army ids derive from its accounts
 
 # The web app: chess's offline world and its pages
-web/src/lib/offline.ts                    the offline world on the template's steps (#lib/game/offline): chess's contracts, deploy and stake, pre-deployed seats, a table's seats as armies, and the demo presets with their own opener and wallet
-web/src/lib/offline-players.ts            the world's seats play chess: they deploy armies, pass or ask the greedy bot, and never deploy at a table
 web/src/lib/offline-lobby.ts              the shorter key sentence of the mobile HUD
 web/src/lib/ui/offline-world/OfflineWorldBar.svelte the mobile HUD's brief copy
 web/src/lib/ui/offline-world/OfflineWorldFailed.svelte the mobile HUD's brief copy
 web/src/lib/ui/offline-world/OfflineWorldNavbar.svelte the mobile HUD's brief copy
 web/src/routes/+page.svelte               the game's home page: what infinite chess is and how its rules play
-web/src/routes/play/+page.svelte          the online game's page: chess's board and HUD
 web/src/routes/lobby/+page.svelte         a table's game options (its piece-moves) shown in its row
 web/src/routes/offline/+page.svelte       the offline setup with chess's copy and its demo presets, beside the stem's arrival and table choices
 
@@ -95,6 +92,7 @@ web/test/lib/context/setup-gate.test.ts   the setup gate for an army: a stake, a
 web/test/lib/embedded/world.test.ts       the offline world deploys chess: armies, pre-deployed seats, a table's seats as armies
 web/test/lib/app-world.ts                 the world test constants: chess's contracts package and its deploy scripts (read by the stem's offline-world.test.ts)
 web/test/lib/offline-players.test.ts      the world's seats played as chess armies, the greedy bot and a table's seats
+web/test/lib/contracts-js-export.test.ts  the contracts package's sub-path export, through this game's package (infinite-gambit-contracts)
 web/test/lib/game/render/camera.test.ts   the narrow first frame's zoom floor
 web/test/lib/game/render/canvas2d.svelte.test.ts the canvas host with chess's hover
 web/test/lib/game/render/view-transform.test.ts the scale floor

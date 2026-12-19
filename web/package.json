@@ -8,6 +8,9 @@
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*",
 		"#app-specific": "./src/lib/chess/game.js",
+		"#app-specific/e2e": "./e2e/routes.ts",
+		"#app-specific/offline": "./src/lib/chess/offline.js",
+		"#app-specific/play": "./src/lib/chess/ui/Play.svelte",
 		"#ui/*": "./src/lib/shadcn/ui/*"
 	},
 	"devDependencies": {

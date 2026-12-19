@@ -21,7 +21,7 @@ import {firstArmyOf} from '#lib/chess/awaited-deployments.js';
  * reverts here rather than appearing on the board.
  *
  * ON A FRESH WORLD ONLY, AND FINISHED BEFORE THE BOARD SHOWS. A preset world
- * is never persisted (`#lib/offline.js`), so there is no restore to finish and no
+ * is never persisted (`#lib/chess/offline.js`), so there is no restore to finish and no
  * secret to keep: each commitment's secret is derived here and forgotten once
  * its reveal is mined. Nothing of the setup is left in flight: every
  * commitment it made is opened, so the first cycle the people see is a clean

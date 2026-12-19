@@ -2,7 +2,7 @@ import {describe, it, expect, afterEach} from 'vitest';
 import {createNode} from 'webevm';
 import {createEmbeddedWorld, type EmbeddedWorld} from '#lib/embedded/index.js';
 import {config, extensions} from 'infinite-gambit-contracts/rocketh/config.js';
-import {OFFLINE_DEPLOYMENT} from '#lib/offline.js';
+import {OFFLINE_DEPLOYMENT} from '#lib/chess/offline.js';
 import {createBytecodeSandbox} from '#lib/game/simulation/index.js';
 import {attackedSquares, attackersOf} from '#lib/chess/attacked.js';
 import {PIECE_KIND, type Piece} from '#lib/chess/board.js';

@@ -15,8 +15,8 @@ import {
 	stakeForEveryoneAtTheTable,
 	stakeForEveryoneInTheWorld,
 	stakeForOfflinePlayer,
-} from '#lib/offline.js';
-import {createOfflinePlayers} from '#lib/offline-players.js';
+} from '#lib/chess/offline.js';
+import {createOfflinePlayers} from '#lib/chess/offline-players.js';
 import {countStillToDeploy} from '#lib/chess/awaited-deployments.js';
 import {buildMoveChain, deploymentAt} from '#lib/chess/commit-reveal.js';
 import {
@@ -474,7 +474,7 @@ describe('a table in this game\u2019s offline world', () => {
 		at: Awaited<ReturnType<typeof tableWorld>>,
 		seats = tableOf(3, 1, [], TABLE_SEATS),
 	) {
-		// THE BOOT'S OWN STEPS, as `#lib/offline.js` runs them (OT3-2): the opening,
+		// THE BOOT'S OWN STEPS, as `#lib/chess/offline.js` runs them (OT3-2): the opening,
 		// this game's stake, and the start, each once.
 		const steps: string[] = [];
 		const callsBefore = at.calls.length;
