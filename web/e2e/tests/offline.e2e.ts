@@ -123,18 +123,10 @@ describe('Playing offline', () => {
 		// is in that slot, so zero of them leaves a blank strip where the chrome
 		// should be, and two would put the app's account back on screen beside the
 		// world's. `layout-shell.e2e.ts` measures this attribute for the same reason.
-		//
-		// UNLESS THE GAME DECLARED NO NAVBAR HERE (`NO_CHROME` as its
-		// `OFFLINE_CHROME`): a game screen that is its own frame, whose slot holds
-		// the declared absence (`data-app-no-navbar`) and nothing else. The app's
-		// account is still absent, asserted above; the world's own navbar, which
-		// says the chain is in this tab, is the reference game's declaration.
-		const noChrome = (await page.locator('[data-app-no-navbar]').count()) > 0;
-		if (noChrome) {
-			await expect(page.locator('[data-app-navbar]')).toHaveCount(0);
-		} else {
-			await expect(page.locator('[data-app-navbar]')).toHaveCount(1);
-		}
+		// Unconditional, where the template allows a game that declares no chrome
+		// here: this game's world has its navbar.
+		await expect(page.locator('[data-app-navbar]')).toHaveCount(1);
+		await expect(page.getByTestId('offline-world-navbar')).toBeVisible();
 
 		// AND THE BOARD IS NOT GATED ON ANYTHING. There is nothing left to ask
 		// for: the world gave every seat a stake and gas during provisioning, and
@@ -179,16 +171,9 @@ describe('Playing offline', () => {
 		// The membership this world was provisioned with, on screen, because it
 		// cannot be changed without starting a new one. In this world's own navbar
 		// now, next to the way out, which is the press that changes it.
-		//
-		// BOTH ARE THE WORLD'S CHROME, so a game that declared another here
-		// (`OFFLINE_CHROME`, `NO_CHROME` or its own) says them in its own screen,
-		// in its own words, and this suite cannot know where: they are asserted
-		// wherever the world's chrome is drawn.
-		if ((await page.getByTestId('offline-world-navbar').count()) > 0) {
-			await expect(page.getByText('one transaction, once')).toBeVisible();
-			await expect(page.getByText('3 seats')).toBeVisible();
-			await expect(page.getByTestId('leave-the-table')).toBeVisible();
-		}
+		await expect(page.getByText('one transaction, once')).toBeVisible();
+		await expect(page.getByText('3 seats')).toBeVisible();
+		await expect(page.getByTestId('leave-the-table')).toBeVisible();
 
 		// A manual cycle starts at 2 and moves for no reason except a transaction:
 		// the boot's two advances (every seat's deployment committed, then
