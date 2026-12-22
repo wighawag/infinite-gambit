@@ -6,6 +6,7 @@ import {
 	describe,
 	chooseTheWorld,
 	expectTheReloadToResume,
+	expectTheOfflineWorldUp,
 } from '../fixtures/test';
 
 /**
@@ -194,9 +195,7 @@ describe('AI seats in the offline world', () => {
 		await page.getByTestId('level-1-greedy').click();
 		await expect(page.getByText('The world (Greedy)')).toHaveCount(2);
 		await page.getByTestId('sit-down').click();
-		await expect(page.getByText('Runs on a chain inside this tab')).toBeVisible(
-			{timeout: 120_000},
-		);
+		await expectTheOfflineWorldUp(page);
 
 		// THE FIRST CYCLE SHOWN, from the chain: the boot deploys every seat
 		// before the board first shows, so it is not the world's first cycle.
